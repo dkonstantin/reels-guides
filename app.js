@@ -155,310 +155,35 @@
       .replace(/"/g, "&quot;");
   }
 
-  /* ========================================================================
-     14 Bespoke Light-Studio Editorial Cover Artworks (Crisp 16:9.5 SVG)
-     Clean off-white stage, crisp shadows, zero Instagram/Meta logos
-     ======================================================================== */
-  function buildCoverArt(id) {
-    switch (id) {
-      case "01": // 5 настроек охвата — crisp white cards + emerald toggles
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g01" cx="50%" cy="50%" r="58%">
-                <stop offset="0%" stop-color="#16A34A" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g01)"/>
-            <rect x="52" y="30" width="216" height="38" rx="12" fill="#FFFFFF" stroke="#E2E4E9"/>
-            <rect x="68" y="45" width="96" height="8" rx="4" fill="#D4D7DF"/>
-            <rect x="214" y="39" width="40" height="20" rx="10" fill="#16A34A"/>
-            <circle cx="244" cy="49" r="7" fill="#FFFFFF"/>
-
-            <rect x="42" y="76" width="236" height="44" rx="14" fill="#FFFFFF" stroke="rgba(22,163,74,0.45)" stroke-width="1.4"/>
-            <rect x="60" y="90" width="116" height="9" rx="4.5" fill="#111216"/>
-            <rect x="60" y="105" width="70" height="5" rx="2.5" fill="#16A34A" fill-opacity="0.55"/>
-            <rect x="216" y="86" width="46" height="24" rx="12" fill="#16A34A"/>
-            <circle cx="250" cy="98" r="8.5" fill="#FFFFFF"/>
-
-            <rect x="58" y="128" width="204" height="34" rx="11" fill="#FFFFFF" stroke="#E2E4E9"/>
-            <rect x="74" y="142" width="84" height="7" rx="3.5" fill="#D4D7DF"/>
-            <rect x="210" y="136" width="38" height="18" rx="9" fill="#16A34A" fill-opacity="0.85"/>
-            <circle cx="239" cy="145" r="6.5" fill="#FFFFFF"/>
-          </svg>`;
-
-      case "03": // 10 готовых промптов — crisp prompt cards + coral 10 badge
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g03" cx="55%" cy="48%" r="58%">
-                <stop offset="0%" stop-color="#E54530" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g03)"/>
-            <rect x="52" y="34" width="176" height="50" rx="14" fill="#FFFFFF" stroke="#DFE2E7"/>
-            <rect x="68" y="50" width="96" height="8" rx="4" fill="#111216" fill-opacity="0.82"/>
-            <rect x="68" y="64" width="132" height="6" rx="3" fill="#C9CDD6"/>
-            <rect x="92" y="98" width="176" height="56" rx="14" fill="#FFFFFF" stroke="rgba(229,69,48,0.48)" stroke-width="1.4"/>
-            <rect x="108" y="114" width="110" height="8" rx="4" fill="#111216"/>
-            <rect x="108" y="128" width="84" height="6" rx="3" fill="#C9CDD6"/>
-            <rect x="206" y="42" width="64" height="40" rx="12" fill="#E54530"/>
-            <text x="238" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="22">10</text>
-          </svg>`;
-
-      case "02": // 3D-мультики с телефона через Dot — phone -> cloud 3D cube
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g02" cx="62%" cy="48%" r="55%">
-                <stop offset="0%" stop-color="#E54530" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g02)"/>
-            <rect x="64" y="42" width="64" height="106" rx="14" fill="#FFFFFF" stroke="#1C1F26" stroke-width="1.6"/>
-            <rect x="86" y="50" width="20" height="3.5" rx="1.75" fill="#C9CDD6"/>
-            <circle cx="96" cy="95" r="14" fill="rgba(229,69,48,0.12)" stroke="#E54530" stroke-width="1.6"/>
-            <polygon points="93,89 103,95 93,101" fill="#E54530"/>
-            <path d="M134 95 H172" stroke="#E54530" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
-            <polygon points="216,46 258,70 216,94 174,70" fill="#FFFFFF" stroke="#E54530" stroke-width="1.4"/>
-            <polygon points="174,70 216,94 216,142 174,118" fill="#E8E9EE" stroke="#CBD0D8" stroke-width="1.2"/>
-            <polygon points="258,70 216,94 216,142 258,118" fill="#FDEAE7" stroke="rgba(229,69,48,0.45)" stroke-width="1.2"/>
-            <text x="216" y="76" text-anchor="middle" fill="#111216" font-family="Manrope,sans-serif" font-weight="800" font-size="14">3D</text>
-          </svg>`;
-
-      case "08": // Ручная настройка алгоритмов — clean radar + topic chips
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g08" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#0284C7" stop-opacity="0.11"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g08)"/>
-            <circle cx="160" cy="95" r="72" stroke="rgba(17,18,22,0.08)" stroke-width="1.2"/>
-            <circle cx="160" cy="95" r="46" stroke="rgba(17,18,22,0.11)" stroke-width="1.2"/>
-            <rect x="60" y="54" width="90" height="30" rx="15" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
-            <text x="105" y="73" text-anchor="middle" fill="#15803D" font-family="Manrope,sans-serif" font-weight="700" font-size="12">Reels</text>
-            <rect x="166" y="48" width="96" height="30" rx="15" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.4"/>
-            <text x="214" y="67" text-anchor="middle" fill="#15803D" font-family="Manrope,sans-serif" font-weight="700" font-size="12">Нейросети</text>
-            <rect x="78" y="106" width="84" height="30" rx="15" fill="#ECECE8" stroke="#D2D5DC"/>
-            <line x1="94" y1="121" x2="146" y2="121" stroke="#E54530" stroke-width="2" stroke-linecap="round"/>
-            <rect x="176" y="104" width="88" height="30" rx="15" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.4"/>
-            <text x="220" y="123" text-anchor="middle" fill="#0369A1" font-family="Manrope,sans-serif" font-weight="700" font-size="12">Ниша</text>
-          </svg>`;
-
-      case "09": // Альт-текст и 10 ключевых слов — Reels safe zone frame
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g09" cx="50%" cy="52%" r="55%">
-                <stop offset="0%" stop-color="#D97706" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g09)"/>
-            <rect x="116" y="20" width="88" height="150" rx="16" fill="#FFFFFF" stroke="#1C1F26" stroke-width="1.5"/>
-            <rect x="125" y="30" width="70" height="106" rx="8" stroke="#D97706" stroke-width="1.5" stroke-dasharray="4 4"/>
-            <text x="160" y="88" text-anchor="middle" fill="#111216" font-family="Manrope,sans-serif" font-weight="800" font-size="16">ALT</text>
-            <rect x="126" y="143" width="68" height="16" rx="5" fill="rgba(229,69,48,0.12)" stroke="#E54530" stroke-width="1"/>
-            <rect x="134" y="149" width="52" height="4" rx="2" fill="#E54530" fill-opacity="0.7"/>
-          </svg>`;
-
-      case "10": // Анти-робот промпт — Robot flat vs Live human audio wave
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g10" cx="65%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#16A34A" stop-opacity="0.13"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g10)"/>
-            <rect x="38" y="46" width="112" height="98" rx="14" fill="#FFFFFF" stroke="rgba(229,69,48,0.34)"/>
-            <path d="M56 95 H74 V80 H92 V110 H110 V95 H132" stroke="#E54530" stroke-opacity="0.55" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-            <line x1="56" y1="62" x2="132" y2="128" stroke="#E54530" stroke-width="2" stroke-opacity="0.65" stroke-linecap="round"/>
-            <rect x="170" y="46" width="112" height="98" rx="14" fill="#FFFFFF" stroke="rgba(22,163,74,0.5)" stroke-width="1.4"/>
-            <rect x="190" y="83" width="6" height="24" rx="3" fill="#16A34A"/>
-            <rect x="204" y="68" width="6" height="54" rx="3" fill="#16A34A"/>
-            <rect x="218" y="58" width="6" height="74" rx="3" fill="#22C55E"/>
-            <rect x="232" y="72" width="6" height="46" rx="3" fill="#16A34A"/>
-            <rect x="246" y="79" width="6" height="32" rx="3" fill="#16A34A"/>
-            <rect x="260" y="88" width="6" height="14" rx="3" fill="#16A34A" fill-opacity="0.65"/>
-          </svg>`;
-
-      case "19": // 3 источника вирусных идей — Outlier x5 bar chart
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g19" cx="65%" cy="40%" r="55%">
-                <stop offset="0%" stop-color="#E54530" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g19)"/>
-            <line x1="52" y1="150" x2="268" y2="150" stroke="#CFD3DC" stroke-width="1.5"/>
-            <rect x="66" y="116" width="32" height="34" rx="8" fill="#DCDEE5"/>
-            <rect x="112" y="106" width="32" height="44" rx="8" fill="#DCDEE5"/>
-            <rect x="158" y="122" width="32" height="28" rx="8" fill="#DCDEE5"/>
-            <rect x="204" y="42" width="42" height="108" rx="10" fill="#E54530"/>
-            <text x="225" y="74" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="16">x5</text>
-          </svg>`;
-
-      case "20": // Светофор проверки идеи — Sculpted matte-dark housing on bright canvas
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g20" cx="50%" cy="68%" r="52%">
-                <stop offset="0%" stop-color="#16A34A" stop-opacity="0.16"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g20)"/>
-            <rect x="128" y="24" width="64" height="142" rx="32" fill="#1B1E26"/>
-            <circle cx="160" cy="56" r="15" fill="#E54530" fill-opacity="0.32" stroke="#E54530" stroke-width="1.4"/>
-            <circle cx="160" cy="95" r="15" fill="#F59E0B" fill-opacity="0.32" stroke="#F59E0B" stroke-width="1.4"/>
-            <circle cx="160" cy="134" r="16" fill="#22C55E"/>
-            <circle cx="160" cy="134" r="23" stroke="#22C55E" stroke-opacity="0.35" stroke-width="2"/>
-          </svg>`;
-
-      case "22": // Работа с ИИ без банов — Crisp white shield with emerald check
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g22" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#16A34A" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g22)"/>
-            <path d="M160 30 L214 52 V96 C214 132 190 154 160 164 C130 154 106 132 106 96 V52 L160 30 Z" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
-            <path d="M140 97 L154 111 L182 81" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>`;
-
-      case "23": // Минимальный стек нейросетей — Crossed high cost -> 1 clean tile
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g23" cx="62%" cy="55%" r="55%">
-                <stop offset="0%" stop-color="#16A34A" stop-opacity="0.12"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g23)"/>
-            <rect x="48" y="42" width="128" height="44" rx="12" fill="#FFFFFF" stroke="#D8DBE2"/>
-            <text x="112" y="69" text-anchor="middle" fill="#8C919E" font-family="JetBrains Mono,monospace" font-weight="600" font-size="16">15 000 ₽</text>
-            <line x1="68" y1="64" x2="156" y2="64" stroke="#E54530" stroke-width="2.5" stroke-linecap="round"/>
-            <rect x="132" y="102" width="140" height="50" rx="14" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.6"/>
-            <text x="202" y="133" text-anchor="middle" fill="#111216" font-family="Manrope,sans-serif" font-weight="800" font-size="17">1 стек</text>
-          </svg>`;
-
-      case "24": // Прогрев нового аккаунта (1–7 дней) — 7-day ascending curve
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g24" cx="65%" cy="45%" r="55%">
-                <stop offset="0%" stop-color="#16A34A" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g24)"/>
-            <path d="M52 138 L92 128 L132 116 L172 96 L212 78 L264 52" stroke="#16A34A" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="52" cy="138" r="5" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
-            <circle cx="132" cy="116" r="5" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
-            <circle cx="212" cy="78" r="5" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
-            <circle cx="264" cy="52" r="8" fill="#16A34A"/>
-            <rect x="52" y="42" width="76" height="28" rx="9" fill="#FFFFFF" stroke="rgba(22,163,74,0.45)"/>
-            <text x="90" y="60" text-anchor="middle" fill="#15803D" font-family="JetBrains Mono,monospace" font-weight="600" font-size="12">1 → 7 ДН</text>
-          </svg>`;
-
-      case "26": // 15 идей 3D-разборов — Isometric Cutaway Core
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g26" cx="50%" cy="50%" r="55%">
-                <stop offset="0%" stop-color="#E54530" stop-opacity="0.14"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g26)"/>
-            <polygon points="160,28 226,64 160,100 94,64" stroke="#CBD0D8" stroke-width="1.4" fill="#FFFFFF"/>
-            <polygon points="94,64 160,100 160,162 94,126" stroke="#CBD0D8" stroke-width="1.4" fill="#ECEDF2"/>
-            <polygon points="226,64 160,100 160,162 226,126" stroke="#CBD0D8" stroke-width="1.4" fill="#F7F7F9"/>
-            <polygon points="160,64 192,82 160,100 128,82" fill="#FF7966"/>
-            <polygon points="128,82 160,100 160,132 128,114" fill="#CE3723"/>
-            <polygon points="192,82 160,100 160,132 192,114" fill="#E54530"/>
-          </svg>`;
-
-      case "27": // Воронка Reels -> Telegram — 3-step clean flow
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g27" cx="50%" cy="50%" r="58%">
-                <stop offset="0%" stop-color="#E54530" stop-opacity="0.12"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g27)"/>
-            <path d="M96 95 H224" stroke="#C5C9D4" stroke-width="2" stroke-dasharray="5 5"/>
-            <rect x="44" y="69" width="52" height="52" rx="15" fill="#FFFFFF" stroke="#D8DBE2"/>
-            <polygon points="65,86 80,95 65,104" fill="#111216"/>
-            <rect x="128" y="75" width="64" height="40" rx="12" fill="#E54530"/>
-            <text x="160" y="99" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono,monospace" font-weight="600" font-size="12">СТАРТ</text>
-            <rect x="224" y="69" width="52" height="52" rx="15" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.5"/>
-            <path d="M261 84 L238 94 L247 97 L251 106 L261 84 Z" fill="#0284C7"/>
-          </svg>`;
-
-      case "28": // Вся система контента на 1 схеме — 2x2 connected circuit
-        return `
-          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <defs>
-              <radialGradient id="g28" cx="50%" cy="50%" r="56%">
-                <stop offset="0%" stop-color="#E54530" stop-opacity="0.11"/>
-                <stop offset="70%" stop-color="#F4F4F1" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <rect width="320" height="190" fill="#F4F4F1"/>
-            <rect width="320" height="190" fill="url(#g28)"/>
-            <path d="M138 64 H182 M138 126 H182 M96 86 V104 M224 86 V104" stroke="#E54530" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
-            <rect x="54" y="42" width="84" height="44" rx="12" fill="#FFFFFF" stroke="rgba(229,69,48,0.55)"/>
-            <text x="96" y="68" text-anchor="middle" fill="#111216" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Идеи x5</text>
-            <rect x="182" y="42" width="84" height="44" rx="12" fill="#FFFFFF" stroke="#D8DBE2"/>
-            <text x="224" y="68" text-anchor="middle" fill="#111216" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Dot</text>
-            <rect x="54" y="104" width="84" height="44" rx="12" fill="#FFFFFF" stroke="#D8DBE2"/>
-            <text x="96" y="130" text-anchor="middle" fill="#111216" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Notion</text>
-            <rect x="182" y="104" width="84" height="44" rx="12" fill="#FFFFFF" stroke="rgba(22,163,74,0.55)"/>
-            <text x="224" y="130" text-anchor="middle" fill="#15803D" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Telegram</text>
-          </svg>`;
-
-      default:
-        return `<svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" fill="#F4F4F1"/></svg>`;
-    }
+  // Render safe text with optional [[guide:ID|Label]] inline links
+  function formatTextWithRefs(str) {
+    return esc(str).replace(/\[\[guide:(\d{2})\|([^\]]+)\]\]/g, (_, gid, label) => {
+      const exists = GUIDES.some((g) => g.id === gid);
+      if (!exists) return label;
+      return `<a href="#${gid}" class="inline-guide-link" data-open-guide="${gid}">${label}</a>`;
+    });
   }
 
-  // Ultra-clean Visual Gallery Card: ONLY Cover Visual + Short Title
+  // Cover image path for a guide
+  function getCoverSrc(id) {
+    return `assets/covers/${id}.webp`;
+  }
+
+  // Ultra-clean Visual Gallery Card: ONLY Cover Artwork + Short Title
   function renderGalleryCard(g, idx) {
     const title = g.cardTitle || g.title;
     return `
       <button type="button" class="guide-card" data-open-guide="${g.id}" style="--card-delay:${Math.min(idx * 24, 240)}ms">
         <div class="card-cover">
-          ${buildCoverArt(g.id)}
+          <img
+            src="${getCoverSrc(g.id)}"
+            alt="${esc(title)}"
+            class="card-cover-img"
+            width="1280"
+            height="720"
+            loading="${idx < 6 ? "eager" : "lazy"}"
+            decoding="async"
+          >
         </div>
         <div class="card-title-wrap">
           <h2 class="card-title">${esc(title)}</h2>
@@ -790,7 +515,7 @@
         const yesCount = trafficState.filter(Boolean).length;
         let lamp = "red";
         let verdictTitle = "КРАСНЫЙ: В корзину, не трать время";
-        let verdictDesc = "У идеи меньше двух опор. Такой ролик с вероятностью 90% встанет на 200–300 просмотрах. Возьми другую тему из доноров.";
+        let verdictDescHtml = `У идеи меньше двух опор. Такой ролик с вероятностью 90% встанет на 200–300 просмотрах. Возьми другую <a href="#19" class="inline-guide-link" data-open-guide="19">тему из доноров</a>.`;
         if (yesCount === 2) {
           lamp = "yellow";
           const missingIdx = trafficState.indexOf(false);
@@ -800,11 +525,11 @@
             "Добавь конкретный чек-лист, таблицу или промпт — дай повод нажать «Сохранить»."
           ];
           verdictTitle = "ЖЕЛТЫЙ: Почти готово, докрути 1 пункт";
-          verdictDesc = `Сначала исправь слабое место: ${fixHints[missingIdx]}`;
+          verdictDescHtml = esc(`Сначала исправь слабое место: ${fixHints[missingIdx]}`);
         } else if (yesCount === 3) {
           lamp = "green";
           verdictTitle = "ЗЕЛЕНЫЙ: Сильная тема, запускай в работу";
-          verdictDesc = "Все 3 опоры на месте: есть визуальный хук, доказанный спрос и причина сохранять. Ставь ролик первым в очередь.";
+          verdictDescHtml = "Все 3 опоры на месте: есть визуальный хук, доказанный спрос и причина сохранять. Ставь ролик первым в очередь.";
         }
 
         return `
@@ -834,7 +559,7 @@
                 </div>
                 <div>
                   <p class="verdict-title">${esc(verdictTitle)}</p>
-                  <p class="verdict-desc">${esc(verdictDesc)}</p>
+                  <p class="verdict-desc">${verdictDescHtml}</p>
                 </div>
               </div>
             </div>
@@ -901,7 +626,7 @@
                   <tr>
                     <td><strong>Сценарии и хуки</strong></td>
                     <td>2–3 отдельные подписки LLM</td>
-                    <td>ChatGPT + готовые промпты из этой базы</td>
+                    <td>ChatGPT + <a href="#03" class="inline-guide-link" data-open-guide="03">готовые промпты из этой базы</a></td>
                   </tr>
                   <tr>
                     <td><strong>Монтаж и субтитры</strong></td>
@@ -925,7 +650,7 @@
 
       case "warmupChecklist24": {
         const days = [
-          { day: "ДЕНЬ 1", title: "Оформление без спешки", desc: "Понятное имя с ключом ниши, чистая аватарка, 3-строчная шапка и 5 базовых настроек охвата." },
+          { day: "ДЕНЬ 1", title: "Оформление без спешки", desc: "Понятное имя с ключом ниши, чистая аватарка, 3-строчная шапка и [[guide:01|5 базовых настроек охвата]]." },
           { day: "ДЕНЬ 1–2", title: "Обучение ленты (15–20 мин/день)", desc: "Смотри до конца, лайкай и сохраняй ролики строго в своей нише. Никаких случайных мемов." },
           { day: "ДЕНЬ 2", title: "Проверка статуса аккаунта", desc: "Настройки → Статус аккаунта → Рекомендации. Убедись, что горят все зеленые галочки." },
           { day: "ДЕНЬ 3", title: "Отказ от массовых действий", desc: "Не подписывайся на 100 человек подряд и не спамь комментариями — на новом профиле это сразу режет траст." },
@@ -974,7 +699,7 @@
                   <div>
                     <span class="warmup-day">${esc(d.day)}</span>
                     <span class="warmup-title">${esc(d.title)}</span>
-                    <span class="warmup-desc">${esc(d.desc)}</span>
+                    <span class="warmup-desc">${formatTextWithRefs(d.desc)}</span>
                   </div>
                 </div>`
                 )
@@ -1095,25 +820,25 @@
             step: "БЛОК 01 · РАЗ В НЕДЕЛЮ",
             title: "Отбор тем (>= x5)",
             sub: "Доноры + споры + светофор",
-            detail: "Раз в неделю тратишь 1 час: находишь 10–15 роликов-доноров, которые пробили минимум x5 к норме, и проверяешь каждую тему через светофор. Никакого угадывания."
+            detailHtml: `Раз в неделю тратишь 1 час: находишь 10–15 <a href="#19" class="inline-guide-link" data-open-guide="19">роликов-доноров</a>, которые пробили минимум x5 к норме, и проверяешь каждую тему через <a href="#20" class="inline-guide-link" data-open-guide="20">светофор</a>. Никакого угадывания.`
           },
           {
             step: "БЛОК 02 · В ОБЛАКЕ",
             title: "Сборка в ChatGPT Dot",
             sub: "Сценарий + сцены + озвучка + рендер",
-            detail: "С одного телефона запускаешь агента Dot с готовым ТЗ и анти-робот промптом. Видео рендерится на облачном сервере, не нагружая твой смартфон."
+            detailHtml: `С одного телефона запускаешь <a href="#02" class="inline-guide-link" data-open-guide="02">агента Dot</a> с готовым ТЗ и <a href="#10" class="inline-guide-link" data-open-guide="10">анти-робот промптом</a>. Видео рендерится на облачном сервере, не нагружая твой смартфон.`
           },
           {
             step: "БЛОК 03 · ПОРЯДОК",
             title: "Notion + Google Диск",
             sub: "Очередь, файлы и память правок",
-            detail: "В таблице Notion виден статус каждого ролика и формат (2D / 3D), а готовые MP4 автоматически падают в папку Google Диска. Агент помнит все твои правки."
+            detailHtml: "В таблице Notion виден статус каждого ролика и формат (2D / 3D), а готовые MP4 автоматически падают в папку Google Диска. Агент помнит все твои правки."
           },
           {
             step: "БЛОК 04 · ТРАФИК И ЗАЯВКИ",
             title: "Reels → СТАРТ → Telegram",
             sub: "Единое слово и база гайдов",
-            detail: "Зритель пишет СТАРТ в комментариях, алгоритмы получают буст вовлеченности, а человек мгновенно получает доступ к базе гайдов и переходит в твой Telegram."
+            detailHtml: `Зритель пишет СТАРТ в комментариях, алгоритмы получают буст вовлеченности, а человек мгновенно получает доступ к базе гайдов и переходит в твой Telegram (см. <a href="#27" class="inline-guide-link" data-open-guide="27">разбор воронки</a>).`
           }
         ];
         const cur = nodes[activeSystemNode] || nodes[0];
@@ -1139,7 +864,7 @@
                     .join("")}
                 </div>
                 <div class="pipe-detail-box" id="sysNodeDetail">
-                  <strong style="color:var(--accent-text);">${esc(cur.title)}:</strong> ${esc(cur.detail)}
+                  <strong style="color:var(--accent-text);">${esc(cur.title)}:</strong> ${cur.detailHtml}
                 </div>
               </div>
             </div>
@@ -1169,7 +894,7 @@
                 <div>
                   <h4 class="step-title">${esc(s.title)}</h4>
                   ${s.path ? `<span class="step-path">${esc(s.path)}</span>` : ""}
-                  <p class="step-text">${esc(s.text)}</p>
+                  <p class="step-text">${formatTextWithRefs(s.text)}</p>
                 </div>
               </div>`
               )
@@ -1218,8 +943,18 @@
 
     modalBody.innerHTML = `
       <div class="guide-hero">
+        <div class="modal-cover-banner">
+          <img
+            src="${getCoverSrc(guide.id)}"
+            alt="${esc(guide.cardTitle || guide.title)}"
+            class="modal-cover-img"
+            width="1280"
+            height="720"
+            decoding="async"
+          >
+        </div>
         <h2 class="guide-title" id="modalTitle">${esc(guide.title)}</h2>
-        <p class="guide-lead">${esc(guide.lead)}</p>
+        <p class="guide-lead">${formatTextWithRefs(guide.lead)}</p>
       </div>
       ${buildWidgetHtml(guide.widget)}
       ${stepsHtml}
@@ -1286,6 +1021,7 @@
   document.addEventListener("click", (e) => {
     const openTrigger = e.target.closest("[data-open-guide]");
     if (openTrigger) {
+      e.preventDefault();
       openGuide(openTrigger.dataset.openGuide);
       return;
     }
