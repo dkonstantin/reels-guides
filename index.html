@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Гайды и промпты для Reels — Алексеев</title>
   <meta name="description" content="Пошаговые гайды из Reels: настройки охвата Instagram, промпты для ChatGPT, сборка 3D-видео с телефона, светофор проверки идей и простая воронка в Telegram.">
-  <meta name="theme-color" content="#FAFAFA">
+  <meta name="theme-color" content="#D9DFEA">
   <meta property="og:title" content="Гайды и промпты для Reels — Алексеев">
   <meta property="og:description" content="Все чек-листы, макеты настроек и рабочие промпты из моих Reels в одном месте.">
   <meta property="og:type" content="website">
@@ -13,10 +13,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <div class="studio-glow" aria-hidden="true"></div>
+  <canvas class="snow-canvas" id="snowCanvas" aria-hidden="true"></canvas>
 
   <!-- Minimalist Sticky Topbar -->
   <header class="topbar" id="topbar">
@@ -60,15 +61,93 @@
   </header>
 
   <main id="top">
-    <!-- Clean Centered Hero (No Character, No Extra Clutter) -->
+    <!-- Clean Centered Hero with Festive Garland & Gifts -->
     <section class="hero">
-      <div class="container hero-centered">
+      <div class="garland-strip" id="garlandStrip" aria-hidden="true"></div>
+
+      <div class="container hero-centered hero-festive-wrap">
+        <!-- Left Gift Cluster (Desktop/Tablet) -->
+        <svg class="hero-gift hero-gift-left" viewBox="0 0 116 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="58" cy="100" rx="46" ry="8" fill="rgba(17,24,39,0.14)"/>
+          <!-- Back green small box -->
+          <g transform="translate(52,38) rotate(8)">
+            <rect x="0" y="14" width="44" height="40" rx="6" fill="#16A34A"/>
+            <rect x="-3" y="8" width="50" height="12" rx="4" fill="#15803D"/>
+            <rect x="18" y="8" width="8" height="46" fill="#FDE047"/>
+            <path d="M22 8 C14 -4, 4 -1, 8 8 Z" fill="#FDE047"/>
+            <path d="M22 8 C30 -4, 40 -1, 36 8 Z" fill="#FACC15"/>
+          </g>
+          <!-- Main coral box -->
+          <g transform="translate(8,26) rotate(-5)">
+            <rect x="0" y="18" width="58" height="50" rx="8" fill="#E54530"/>
+            <rect x="0" y="18" width="58" height="10" rx="3" fill="rgba(0,0,0,0.08)"/>
+            <rect x="-4" y="10" width="66" height="15" rx="5" fill="#F05642"/>
+            <rect x="24" y="10" width="10" height="58" fill="#FFF7ED"/>
+            <rect x="0" y="39" width="58" height="9" fill="#FFF7ED"/>
+            <path d="M29 11 C19 -5, 4 -1, 10 11 Z" fill="#FFF7ED" stroke="#E5E7EB" stroke-width="0.8"/>
+            <path d="M29 11 C39 -5, 54 -1, 48 11 Z" fill="#FEF3C7" stroke="#E5E7EB" stroke-width="0.8"/>
+            <circle cx="29" cy="11" r="4.5" fill="#F59E0B"/>
+          </g>
+        </svg>
+
         <h1 class="hero-title reveal" style="--delay: 0ms">
           Гайды и промпты <span class="serif-accent">из моих Reels</span>
         </h1>
         <p class="hero-lead reveal" style="--delay: 60ms">
           Выбери нужную тему — внутри пошаговый разбор, макеты экранов и готовые шаблоны.
         </p>
+
+        <!-- Right Gift Cluster (Desktop/Tablet) -->
+        <svg class="hero-gift hero-gift-right" viewBox="0 0 116 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="58" cy="100" rx="46" ry="8" fill="rgba(17,24,39,0.14)"/>
+          <!-- Back warm cream box -->
+          <g transform="translate(10,36) rotate(-8)">
+            <rect x="0" y="14" width="46" height="42" rx="6" fill="#FFFFFF" stroke="rgba(17,24,39,0.08)"/>
+            <rect x="-3" y="8" width="52" height="12" rx="4" fill="#F3F4F6"/>
+            <rect x="19" y="8" width="8" height="48" fill="#E54530"/>
+            <path d="M23 8 C15 -4, 5 -1, 9 8 Z" fill="#E54530"/>
+            <path d="M23 8 C31 -4, 41 -1, 37 8 Z" fill="#CE3723"/>
+          </g>
+          <!-- Main emerald box -->
+          <g transform="translate(46,24) rotate(5)">
+            <rect x="0" y="18" width="58" height="52" rx="8" fill="#16A34A"/>
+            <rect x="0" y="18" width="58" height="10" rx="3" fill="rgba(0,0,0,0.08)"/>
+            <rect x="-4" y="10" width="66" height="15" rx="5" fill="#22C55E"/>
+            <rect x="24" y="10" width="10" height="60" fill="#FEF3C7"/>
+            <rect x="0" y="40" width="58" height="9" fill="#FEF3C7"/>
+            <path d="M29 11 C19 -5, 4 -1, 10 11 Z" fill="#FEF3C7"/>
+            <path d="M29 11 C39 -5, 54 -1, 48 11 Z" fill="#FDE68A"/>
+            <circle cx="29" cy="11" r="4.5" fill="#E54530"/>
+          </g>
+        </svg>
+
+        <!-- Compact Mobile Gift Row -->
+        <div class="hero-gifts-mobile" aria-hidden="true">
+          <svg width="78" height="48" viewBox="0 0 120 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="60" cy="66" rx="46" ry="5" fill="rgba(17,24,39,0.13)"/>
+            <g transform="translate(12,18) rotate(-6)">
+              <rect x="0" y="11" width="38" height="34" rx="5" fill="#E54530"/>
+              <rect x="-3" y="6" width="44" height="10" rx="3" fill="#F05642"/>
+              <rect x="16" y="6" width="6" height="39" fill="#FFF7ED"/>
+              <path d="M19 6 C12 -4, 3 -1, 7 6 Z" fill="#FFF7ED"/>
+              <path d="M19 6 C26 -4, 35 -1, 31 6 Z" fill="#FEF3C7"/>
+            </g>
+            <g transform="translate(46,12) rotate(3)">
+              <rect x="0" y="13" width="42" height="38" rx="6" fill="#16A34A"/>
+              <rect x="-3" y="7" width="48" height="11" rx="4" fill="#22C55E"/>
+              <rect x="17" y="7" width="8" height="44" fill="#FEF3C7"/>
+              <path d="M21 7 C14 -5, 4 -1, 8 7 Z" fill="#FEF3C7"/>
+              <path d="M21 7 C28 -5, 38 -1, 34 7 Z" fill="#FDE68A"/>
+            </g>
+            <g transform="translate(76,26) rotate(9)">
+              <rect x="0" y="9" width="30" height="28" rx="5" fill="#FFFFFF" stroke="rgba(17,24,39,0.1)"/>
+              <rect x="-2" y="5" width="34" height="8" rx="3" fill="#F3F4F6"/>
+              <rect x="12" y="5" width="6" height="32" fill="#E54530"/>
+              <path d="M15 5 C10 -3, 3 -1, 6 5 Z" fill="#E54530"/>
+              <path d="M15 5 C20 -3, 27 -1, 24 5 Z" fill="#CE3723"/>
+            </g>
+          </svg>
+        </div>
       </div>
     </section>
 
@@ -93,6 +172,23 @@
     <section class="closing-cta">
       <div class="container">
         <div class="closing-card">
+          <svg class="closing-gifts" viewBox="0 0 96 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <ellipse cx="48" cy="66" rx="38" ry="5" fill="rgba(17,24,39,0.12)"/>
+            <g transform="translate(10,16) rotate(-7)">
+              <rect x="0" y="12" width="40" height="36" rx="6" fill="#E54530"/>
+              <rect x="-3" y="6" width="46" height="11" rx="4" fill="#F05642"/>
+              <rect x="16" y="6" width="8" height="42" fill="#FFF7ED"/>
+              <path d="M20 6 C13 -4, 3 -1, 7 6 Z" fill="#FFF7ED"/>
+              <path d="M20 6 C27 -4, 37 -1, 33 6 Z" fill="#FEF3C7"/>
+            </g>
+            <g transform="translate(46,24) rotate(7)">
+              <rect x="0" y="10" width="34" height="31" rx="5" fill="#16A34A"/>
+              <rect x="-2" y="5" width="38" height="9" rx="3" fill="#22C55E"/>
+              <rect x="14" y="5" width="6" height="36" fill="#FEF08A"/>
+              <path d="M17 5 C11 -3, 3 -1, 6 5 Z" fill="#FEF08A"/>
+              <path d="M17 5 C23 -3, 31 -1, 28 5 Z" fill="#FDE047"/>
+            </g>
+          </svg>
           <div class="closing-copy">
             <h2 class="closing-title">
               Живые тесты и разборы — в <span class="serif-accent">Telegram</span>
@@ -164,7 +260,7 @@
     </div>
   </div>
 
-  <script src="guides-data.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="guides-data.js?v=9"></script>
+  <script src="app.js?v=9"></script>
 </body>
 </html>

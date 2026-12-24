@@ -1205,7 +1205,158 @@
     }
   });
 
+  /* ========================================================================
+     Seasonal Garland & Falling Snow (GPU-lightweight, reduced-motion aware)
+     ======================================================================== */
+  function initGarland() {
+    const strip = document.getElementById("garlandStrip");
+    if (!strip) return;
+
+    function render() {
+      const w = Math.max(strip.clientWidth || window.innerWidth, 320);
+      const segW = w < 640 ? 96 : 118;
+      const count = Math.ceil(w / segW);
+      const colors = [
+        { fill: "#FFD257", glow: "#F59E0B" },
+        { fill: "#FF6B5A", glow: "#E54530" },
+        { fill: "#34D399", glow: "#16A34A" },
+        { fill: "#7DD3FC", glow: "#0284C7" }
+      ];
+
+      let wireD = `M 0 6`;
+      const bulbs = [];
+      let bulbIdx = 0;
+
+      for (let i = 0; i < count; i++) {
+        const x0 = i * segW;
+        const x1 = x0 + segW;
+        const sag = i % 2 === 0 ? 28 : 22;
+        wireD += ` Q ${(x0 + x1) / 2} ${sag} ${x1} 6`;
+
+        // Place 3 bulbs along each quadratic Bézier swag
+        for (const t of [0.22, 0.5, 0.78]) {
+          const mt = 1 - t;
+          const bx = mt * mt * x0 + 2 * mt * t * ((x0 + x1) / 2) + t * t * x1;
+          const by = mt * mt * 6 + 2 * mt * t * sag + t * t * 6;
+          const c = colors[bulbIdx % colors.length];
+          const delay = ((bulbIdx * 0.37) % 2.4).toFixed(2);
+          const dur = (2.1 + (bulbIdx % 4) * 0.35).toFixed(2);
+          bulbs.push(
+            `<rect x="${(bx - 2.3).toFixed(1)}" y="${(by - 1).toFixed(1)}" width="4.6" height="5" rx="1" fill="#3B4252"/>` +
+            `<g class="garland-bulb" style="animation-delay:${delay}s;animation-duration:${dur}s">` +
+            `<circle cx="${bx.toFixed(1)}" cy="${(by + 7.5).toFixed(1)}" r="9" fill="${c.glow}" fill-opacity="0.26"/>` +
+            `<ellipse cx="${bx.toFixed(1)}" cy="${(by + 7.5).toFixed(1)}" rx="4" ry="5" fill="${c.fill}"/>` +
+            `<ellipse cx="${(bx - 1.2).toFixed(1)}" cy="${(by + 6).toFixed(1)}" rx="1.2" ry="1.8" fill="#FFFFFF" fill-opacity="0.72"/>` +
+            `</g>`
+          );
+          bulbIdx++;
+        }
+      }
+
+      strip.innerHTML =
+        `<svg viewBox="0 0 ${w} 44" width="${w}" height="44" fill="none" xmlns="http://www.w3.org/2000/svg">` +
+        `<path d="${wireD}" stroke="#3B4252" stroke-width="1.8" stroke-linecap="round" fill="none"/>` +
+        bulbs.join("") +
+        `</svg>`;
+    }
+
+    render();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(render, 180);
+    });
+  }
+
+  function initSnow() {
+    const canvas = document.getElementById("snowCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const reduceMotion =
+      window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let width = 0;
+    let height = 0;
+    let flakes = [];
+
+    function makeFlake(randomY) {
+      const r = 1.6 + Math.random() * 2.9;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -10 - Math.random() * 20,
+        r,
+        vy: 0.45 + (r / 4.5) * 0.95 + Math.random() * 0.35,
+        vx: (Math.random() - 0.5) * 0.35,
+        swayPhase: Math.random() * Math.PI * 2,
+        swayAmp: 0.25 + Math.random() * 0.55,
+        alpha: 0.6 + Math.random() * 0.38
+      };
+    }
+
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      const targetCount = width < 640 ? 34 : 62;
+      if (flakes.length === 0) {
+        flakes = Array.from({ length: targetCount }, () => makeFlake(true));
+      } else if (flakes.length < targetCount) {
+        while (flakes.length < targetCount) flakes.push(makeFlake(true));
+      } else if (flakes.length > targetCount) {
+        flakes.length = targetCount;
+      }
+    }
+
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      for (const f of flakes) {
+        f.swayPhase += 0.014;
+        if (!reduceMotion) {
+          f.y += f.vy;
+          f.x += f.vx + Math.sin(f.swayPhase) * f.swayAmp;
+        }
+        if (f.y > height + 10) {
+          f.y = -8;
+          f.x = Math.random() * width;
+        }
+        if (f.x < -10) f.x = width + 8;
+        if (f.x > width + 10) f.x = -8;
+
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
+        ctx.shadowColor = "rgba(100, 125, 165, 0.25)";
+        ctx.shadowBlur = 3;
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+
+      if (!reduceMotion) {
+        requestAnimationFrame(drawFrame);
+      }
+    }
+
+    resize();
+    drawFrame();
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        resize();
+        if (reduceMotion) drawFrame();
+      }, 200);
+    });
+  }
+
   initConfigLinks();
   renderCatalog();
   checkHashOpen();
+  initGarland();
+  initSnow();
 })();
