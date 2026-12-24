@@ -1286,37 +1286,115 @@
     let lastScrollY = window.scrollY;
     let scrollImpulse = 0;
 
-    // Heightmap snowdrift state per card element
+    // Heightmap snowdrift state per card element (rendered as glued SVG inside each card — 0 scroll lag!)
     const BINS = 28;
-    const MAX_DRIFT = 17;
-    const MAX_SLOPE = 1.75;
+    const MAX_DRIFT = 15;
+    const MAX_SLOPE = 1.6;
+    const SVG_W = 280;
+    const SVG_TOP_Y = 20;
     const cardDrifts = new WeakMap();
+    let gradCounter = 0;
 
     function getTrackedCards() {
       return [...document.querySelectorAll(".guide-card, .closing-card")];
     }
 
+    function createCardSnowSvg(el) {
+      const existing = el.querySelector(":scope > .card-snow-cap");
+      if (existing) return existing;
+      gradCounter += 1;
+      const gid = `snowGrad${gradCounter}`;
+      const fid = `snowShadow${gradCounter}`;
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("class", "card-snow-cap");
+      svg.setAttribute("viewBox", `0 0 ${SVG_W} 28`);
+      svg.setAttribute("preserveAspectRatio", "none");
+      svg.setAttribute("aria-hidden", "true");
+      svg.innerHTML =
+        `<defs>` +
+        `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">` +
+        `<stop offset="0%" stop-color="#FFFFFF"/>` +
+        `<stop offset="65%" stop-color="#F6F9FE"/>` +
+        `<stop offset="100%" stop-color="#C8D6E8"/>` +
+        `</linearGradient>` +
+        `<filter id="${fid}" x="-4%" y="-25%" width="108%" height="180%">` +
+        `<feDropShadow dx="0" dy="1.8" stdDeviation="1.8" flood-color="#1A2E55" flood-opacity="0.22"/>` +
+        `</filter>` +
+        `</defs>` +
+        `<path class="snow-cap-fill" fill="url(#${gid})" stroke="rgba(120,145,185,0.26)" stroke-width="0.7" filter="url(#${fid})"/>` +
+        `<path class="snow-cap-crest" fill="none" stroke="rgba(255,255,255,0.96)" stroke-width="1.25" stroke-linecap="round"/>`;
+      el.appendChild(svg);
+      return svg;
+    }
+
+    function updateCardSnowSvg(drift) {
+      const h = drift.heights;
+      const pts = [];
+      for (let i = 0; i < BINS; i++) {
+        pts.push({
+          x: (i / (BINS - 1)) * SVG_W,
+          y: SVG_TOP_Y - h[i]
+        });
+      }
+
+      let crest = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const mx = ((pts[i].x + pts[i + 1].x) * 0.5).toFixed(1);
+        const my = ((pts[i].y + pts[i + 1].y) * 0.5).toFixed(1);
+        crest += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${mx} ${my}`;
+      }
+      const last = pts[pts.length - 1];
+      crest += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+
+      let fill = `M 0 ${(SVG_TOP_Y + 2.4).toFixed(1)} Q 1 ${(SVG_TOP_Y - 1.2).toFixed(1)} ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const mx = ((pts[i].x + pts[i + 1].x) * 0.5).toFixed(1);
+        const my = ((pts[i].y + pts[i + 1].y) * 0.5).toFixed(1);
+        fill += ` Q ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)} ${mx} ${my}`;
+      }
+      fill += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)} Q ${(SVG_W - 1).toFixed(1)} ${(SVG_TOP_Y - 1.2).toFixed(1)} ${SVG_W} ${(SVG_TOP_Y + 2.4).toFixed(1)}`;
+      for (let i = pts.length - 1; i >= 0; i -= 2) {
+        const lip = 2.1 + Math.sin(i * 1.15) * 1.4 + Math.min(h[i] * 0.24, 2.8);
+        fill += ` L ${pts[i].x.toFixed(1)} ${(SVG_TOP_Y + lip).toFixed(1)}`;
+      }
+      fill += " Z";
+
+      drift.fillPath.setAttribute("d", fill);
+      drift.crestPath.setAttribute("d", crest);
+      drift.dirty = false;
+    }
+
     function ensureDrift(el) {
       let d = cardDrifts.get(el);
       if (!d) {
-        // Pre-seed a visible natural uneven snowdrift so cards feel wintery right on load
         const heights = new Float32Array(BINS);
         const phase = Math.random() * Math.PI * 2;
-        const amp = 2.6 + Math.random() * 2.2;
+        const amp = 2.4 + Math.random() * 2.1;
         for (let i = 0; i < BINS; i++) {
           const u = i / (BINS - 1);
           const edgeFade = Math.pow(Math.sin(u * Math.PI), 0.72);
           const mound = 0.52 + 0.48 * Math.sin(u * Math.PI * (1.9 + (phase % 1.3)) + phase);
-          const fine = 0.35 * Math.sin(u * Math.PI * 5 + phase * 1.7);
-          heights[i] = Math.max(0.4, edgeFade * (4.6 + amp * mound + fine));
+          const fine = 0.32 * Math.sin(u * Math.PI * 5 + phase * 1.7);
+          heights[i] = Math.max(0.4, edgeFade * (4.2 + amp * mound + fine));
         }
-        d = { heights, phase, hoverCd: 0 };
+        const svg = createCardSnowSvg(el);
+        d = {
+          heights,
+          phase,
+          hoverCd: 0,
+          dirty: true,
+          fillPath: svg.querySelector(".snow-cap-fill"),
+          crestPath: svg.querySelector(".snow-cap-crest")
+        };
+        updateCardSnowSvg(d);
         cardDrifts.set(el, d);
       }
       return d;
     }
 
-    function depositSnow(heights, normX, amount) {
+    function depositSnow(drift, normX, amount) {
+      const heights = drift.heights;
       const center = normX * (BINS - 1);
       const radius = 2.6;
       for (let i = 0; i < BINS; i++) {
@@ -1328,24 +1406,29 @@
           heights[i] = Math.min(MAX_DRIFT * edgeCap + 0.6, heights[i] + amount * falloff * falloff);
         }
       }
+      drift.dirty = true;
     }
 
-    function relaxDrift(heights) {
-      // Granular angle-of-repose avalanche pass
+    function relaxDrift(drift) {
+      const heights = drift.heights;
+      let changed = false;
       for (let i = 0; i < BINS - 1; i++) {
         const diff = heights[i] - heights[i + 1];
         if (diff > MAX_SLOPE) {
           const transfer = (diff - MAX_SLOPE) * 0.35;
           heights[i] -= transfer;
           heights[i + 1] += transfer;
+          changed = true;
         } else if (diff < -MAX_SLOPE) {
           const transfer = (-diff - MAX_SLOPE) * 0.35;
           heights[i] += transfer;
           heights[i + 1] -= transfer;
+          changed = true;
         }
       }
-      heights[0] = Math.min(heights[0], 2.2);
-      heights[BINS - 1] = Math.min(heights[BINS - 1], 2.2);
+      if (heights[0] > 2.2) { heights[0] = 2.2; changed = true; }
+      if (heights[BINS - 1] > 2.2) { heights[BINS - 1] = 2.2; changed = true; }
+      if (changed) drift.dirty = true;
     }
 
     function spawnPuff(x, y, vxBase, count) {
@@ -1388,6 +1471,7 @@
           d.heights[i] = Math.max(0.8, d.heights[i] * factor);
         }
       }
+      d.dirty = true;
     }, true);
 
     function makeFlake(randomY) {
@@ -1454,74 +1538,6 @@
       ctx.restore();
     }
 
-    function drawSnowCap(rect, heights) {
-      const inset = 10;
-      const x0 = rect.left + inset;
-      const x1 = rect.right - inset;
-      const span = x1 - x0;
-      if (span <= 24) return;
-      const topY = rect.top + 2;
-
-      const pts = [];
-      for (let i = 0; i < BINS; i++) {
-        const u = i / (BINS - 1);
-        pts.push({ x: x0 + u * span, y: topY - heights[i] });
-      }
-
-      // Build smooth closed snowdrift shape hugging the card top edge
-      const trace = () => {
-        ctx.beginPath();
-        ctx.moveTo(pts[0].x - 4, topY + 3.2);
-        ctx.quadraticCurveTo(pts[0].x - 1.5, topY - 2, pts[0].x, pts[0].y);
-        for (let i = 0; i < pts.length - 1; i++) {
-          const midX = (pts[i].x + pts[i + 1].x) * 0.5;
-          const midY = (pts[i].y + pts[i + 1].y) * 0.5;
-          ctx.quadraticCurveTo(pts[i].x, pts[i].y, midX, midY);
-        }
-        const last = pts[pts.length - 1];
-        ctx.lineTo(last.x, last.y);
-        ctx.quadraticCurveTo(last.x + 1.5, topY - 2, last.x + 4, topY + 3.2);
-        // Natural scalloped overhang lip hugging top edge of card cover
-        for (let i = pts.length - 1; i >= 0; i -= 2) {
-          const lip = 2.4 + Math.sin(i * 1.15) * 1.7 + Math.min(heights[i] * 0.28, 3.4);
-          ctx.lineTo(pts[i].x, topY + lip);
-        }
-        ctx.closePath();
-      };
-
-      // Sculpted 3D snowdrift gradient + cool drop shadow onto card edge
-      ctx.save();
-      trace();
-      const grad = ctx.createLinearGradient(0, topY - MAX_DRIFT, 0, topY + 6);
-      grad.addColorStop(0, "#FFFFFF");
-      grad.addColorStop(0.62, "#F6F9FE");
-      grad.addColorStop(1, "#C9D6E8");
-      ctx.fillStyle = grad;
-      ctx.shadowColor = "rgba(25, 45, 85, 0.3)";
-      ctx.shadowBlur = 6;
-      ctx.shadowOffsetY = 2.5;
-      ctx.fill();
-
-      // Subtle cool outline separating white snow from white card background
-      ctx.shadowColor = "transparent";
-      ctx.strokeStyle = "rgba(120, 145, 185, 0.28)";
-      ctx.lineWidth = 0.8;
-      ctx.stroke();
-
-      // Crisp specular highlight along top crest
-      ctx.beginPath();
-      ctx.moveTo(pts[0].x, pts[0].y + 0.5);
-      for (let i = 0; i < pts.length - 1; i++) {
-        const midX = (pts[i].x + pts[i + 1].x) * 0.5;
-        const midY = (pts[i].y + pts[i + 1].y) * 0.5;
-        ctx.quadraticCurveTo(pts[i].x, pts[i].y + 0.5, midX, midY + 0.5);
-      }
-      ctx.strokeStyle = "rgba(255, 255, 255, 0.98)";
-      ctx.lineWidth = 1.4;
-      ctx.stroke();
-      ctx.restore();
-    }
-
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       width = window.innerWidth;
@@ -1558,19 +1574,15 @@
 
       ctx.clearRect(0, 0, width, height);
 
-      // Measure visible cards once per frame (follows hover lift seamlessly)
+      // Measure visible cards once per frame; update glued SVG caps only when dirty
       const visibleCards = [];
       for (const el of getTrackedCards()) {
+        const drift = ensureDrift(el);
         const rect = el.getBoundingClientRect();
         if (rect.width < 40 || rect.bottom < -40 || rect.top > height + 40) continue;
-        const drift = ensureDrift(el);
+        if (!reduceMotion) relaxDrift(drift);
+        if (drift.dirty) updateCardSnowSvg(drift);
         visibleCards.push({ el, rect, drift });
-      }
-
-      // Draw soft accumulated snow caps first
-      for (const vc of visibleCards) {
-        if (!reduceMotion) relaxDrift(vc.drift.heights);
-        drawSnowCap(vc.rect, vc.drift.heights);
       }
 
       // Update & draw falling snowflakes with real card-edge collision
@@ -1599,8 +1611,8 @@
                 const bin = Math.min(BINS - 1, Math.max(0, Math.round(normX * (BINS - 1))));
                 const surfaceY = r.top - vc.drift.heights[bin];
                 if (f.prevY <= surfaceY + 4 && f.y >= surfaceY) {
-                  // Land & accumulate!
-                  depositSnow(vc.drift.heights, normX, f.r * 0.36);
+                  // Land & accumulate directly into the card's glued SVG snow cap!
+                  depositSnow(vc.drift, normX, f.r * 0.36);
                   if (f.layer === 2 && Math.random() < 0.4) {
                     spawnPuff(f.x, surfaceY, f.vx * 0.4, 2);
                   }
