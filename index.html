@@ -13,7 +13,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=7">
+  <link rel="stylesheet" href="styles.css?v=8">
+  <script>
+    if (location.hash.indexOf("tgWebAppData=") !== -1 || location.search.indexOf("tgWebAppData=") !== -1) {
+      document.documentElement.classList.add("tg-gate-pending");
+    }
+  </script>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
 </head>
 <body>
   <div class="studio-glow" aria-hidden="true"></div>
@@ -156,6 +162,29 @@
     </div>
   </div>
 
+  <!-- Telegram Mini App Subscription Gate (shown only inside Telegram if not subscribed) -->
+  <div class="tg-gate" id="tgGate" hidden role="dialog" aria-modal="true" aria-labelledby="tgGateTitle">
+    <div class="tg-gate-card">
+      <div class="tg-gate-badge">ALEXEEV REELS</div>
+      <div id="tgGateLoading">
+        <div class="tg-gate-spinner" aria-hidden="true"></div>
+        <p class="tg-gate-sub">Проверяем подписку на @alexeeev_ai...</p>
+      </div>
+      <div id="tgGatePrompt" hidden>
+        <h2 class="tg-gate-title" id="tgGateTitle">Подпишись на <span class="serif-accent">@alexeeev_ai</span></h2>
+        <p class="tg-gate-sub">Сразу после подписки все 14 гайдов, промптов и интерактивных макетов откроются прямо здесь.</p>
+        <p class="tg-gate-error" id="tgGateError" hidden></p>
+        <div class="tg-gate-actions">
+          <a href="https://t.me/alexeeev_ai" class="btn btn-tg-primary" id="tgGateSubscribeBtn" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            <span>Подписаться на канал</span>
+          </a>
+          <button type="button" class="btn btn-ghost" id="tgGateRetryBtn">Я подписался — открыть гайды</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Tactile Copy Toast -->
   <div class="toast-region" aria-live="polite" aria-atomic="true">
     <div class="toast" id="toast" hidden>
@@ -164,7 +193,7 @@
     </div>
   </div>
 
-  <script src="guides-data.js?v=7"></script>
-  <script src="app.js?v=7"></script>
+  <script src="guides-data.js?v=8"></script>
+  <script src="app.js?v=8"></script>
 </body>
 </html>

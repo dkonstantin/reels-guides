@@ -1205,7 +1205,112 @@
     }
   });
 
+  const TG_VERIFY_URL = "https://alexeev-guides-gate-bot.fless-alexeev.workers.dev/verify";
+  const TG_CHANNEL_URL = "https://t.me/alexeeev_ai";
+
+  function initTelegramMiniAppGate() {
+    const tg = window.Telegram && window.Telegram.WebApp;
+    const initData = tg && typeof tg.initData === "string" ? tg.initData : "";
+    const gate = document.getElementById("tgGate");
+    const loadingEl = document.getElementById("tgGateLoading");
+    const promptEl = document.getElementById("tgGatePrompt");
+    const errorEl = document.getElementById("tgGateError");
+    const subBtn = document.getElementById("tgGateSubscribeBtn");
+    const retryBtn = document.getElementById("tgGateRetryBtn");
+
+    function unlock() {
+      document.documentElement.classList.remove("tg-gate-pending");
+      if (gate) gate.hidden = true;
+      document.body.classList.remove("modal-open");
+      if (tg) {
+        try {
+          tg.ready();
+          tg.expand();
+        } catch (_) {}
+      }
+    }
+
+    // Outside Telegram Mini App (normal browser) -> show full guides right away
+    if (!tg || !initData) {
+      unlock();
+      return;
+    }
+
+    try {
+      tg.ready();
+      tg.expand();
+    } catch (_) {}
+
+    if (gate) gate.hidden = false;
+    document.body.classList.add("modal-open");
+
+    if (subBtn) {
+      subBtn.href = TG_CHANNEL_URL;
+      subBtn.addEventListener("click", (e) => {
+        if (typeof tg.openTelegramLink === "function") {
+          e.preventDefault();
+          tg.openTelegramLink(TG_CHANNEL_URL);
+        }
+      });
+    }
+
+    async function verify(isRetry = false) {
+      if (loadingEl) loadingEl.hidden = !isRetry ? false : true;
+      if (retryBtn && isRetry) {
+        retryBtn.disabled = true;
+        retryBtn.textContent = "Проверяем подписку...";
+      }
+      if (errorEl) errorEl.hidden = true;
+
+      try {
+        const res = await fetch(TG_VERIFY_URL, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ initData })
+        });
+        const data = await res.json();
+
+        if (data && data.ok && data.subscribed) {
+          unlock();
+          return;
+        }
+
+        if (subBtn && data && data.channelUrl) {
+          subBtn.href = data.channelUrl;
+        }
+
+        if (loadingEl) loadingEl.hidden = true;
+        if (promptEl) promptEl.hidden = false;
+        if (isRetry && errorEl) {
+          errorEl.textContent = data && data.ok
+            ? "Подписка пока не найдена. Подпишись на @alexeeev_ai и нажми еще раз."
+            : "Не удалось проверить подписку. Попробуй еще раз через несколько секунд.";
+          errorEl.hidden = false;
+        }
+      } catch (_) {
+        if (loadingEl) loadingEl.hidden = true;
+        if (promptEl) promptEl.hidden = false;
+        if (errorEl) {
+          errorEl.textContent = "Ошибка соединения. Нажми «Я подписался — открыть гайды» еще раз.";
+          errorEl.hidden = false;
+        }
+      } finally {
+        if (retryBtn) {
+          retryBtn.disabled = false;
+          retryBtn.textContent = "Я подписался — открыть гайды";
+        }
+      }
+    }
+
+    if (retryBtn) {
+      retryBtn.addEventListener("click", () => verify(true));
+    }
+
+    verify(false);
+  }
+
   initConfigLinks();
   renderCatalog();
   checkHashOpen();
+  initTelegramMiniAppGate();
 })();
