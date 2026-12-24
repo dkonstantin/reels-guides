@@ -930,14 +930,22 @@
       ? `<div class="guide-section"><div class="note-box">${guide.note}</div></div>`
       : "";
 
+    const ctaIsDm = guide.ctaKind === "dm";
+    const ctaUrl = ctaIsDm
+      ? (CONFIG.telegramDmUrl || CONFIG.telegramChannelUrl || "#")
+      : (CONFIG.telegramChannelUrl || "#");
+    const ctaTitle = guide.ctaTitle || "Живые тесты и разборы — в Telegram";
+    const ctaSub = guide.ctaSub || "Реальные цифры запусков, свежие темы x5 и изменения алгоритмов.";
+    const ctaBtn = guide.ctaBtn || (ctaIsDm ? "Написать в личку" : "Открыть Telegram");
+
     const modalCtaHtml = `
       <div class="modal-cta-box">
         <div>
-          <p class="modal-cta-title">Новые гайды и связки выходят в Telegram</p>
-          <p class="modal-cta-sub">Забирай свежие разборы или напиши, если нужны 2D/3D Reels под ключ.</p>
+          <p class="modal-cta-title">${esc(ctaTitle)}</p>
+          <p class="modal-cta-sub">${esc(ctaSub)}</p>
         </div>
-        <a href="${esc(CONFIG.telegramChannelUrl || "#")}" class="btn btn-accent" style="flex-shrink:0;" target="_blank" rel="noopener noreferrer">
-          <span>Перейти в Telegram</span>
+        <a href="${esc(ctaUrl)}" class="btn btn-accent" style="flex-shrink:0;" target="_blank" rel="noopener noreferrer">
+          <span>${esc(ctaBtn)}</span>
         </a>
       </div>`;
 
