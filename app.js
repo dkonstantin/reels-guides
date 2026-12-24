@@ -1315,14 +1315,14 @@
         `<defs>` +
         `<linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">` +
         `<stop offset="0%" stop-color="#FFFFFF"/>` +
-        `<stop offset="65%" stop-color="#F6F9FE"/>` +
-        `<stop offset="100%" stop-color="#C8D6E8"/>` +
+        `<stop offset="66%" stop-color="#FAF9F7"/>` +
+        `<stop offset="100%" stop-color="#E2DFD8"/>` +
         `</linearGradient>` +
         `<filter id="${fid}" x="-4%" y="-25%" width="108%" height="180%">` +
-        `<feDropShadow dx="0" dy="1.8" stdDeviation="1.8" flood-color="#1A2E55" flood-opacity="0.22"/>` +
+        `<feDropShadow dx="0" dy="1.8" stdDeviation="1.9" flood-color="#4A4136" flood-opacity="0.20"/>` +
         `</filter>` +
         `</defs>` +
-        `<path class="snow-cap-fill" fill="url(#${gid})" stroke="rgba(120,145,185,0.26)" stroke-width="0.7" filter="url(#${fid})"/>` +
+        `<path class="snow-cap-fill" fill="url(#${gid})" stroke="rgba(130,118,104,0.22)" stroke-width="0.7" filter="url(#${fid})"/>` +
         `<path class="snow-cap-crest" fill="none" stroke="rgba(255,255,255,0.96)" stroke-width="1.25" stroke-linecap="round"/>`;
       el.appendChild(svg);
       return svg;
@@ -1512,7 +1512,7 @@
       ctx.strokeStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
       ctx.lineWidth = Math.max(1.05, r * 0.24);
       ctx.lineCap = "round";
-      ctx.shadowColor = "rgba(85, 112, 155, 0.36)";
+      ctx.shadowColor = "rgba(105, 92, 76, 0.34)";
       ctx.shadowBlur = 4;
 
       for (let arm = 0; arm < 3; arm++) {
@@ -1640,7 +1640,7 @@
           ctx.beginPath();
           ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha.toFixed(2)})`;
-          ctx.shadowColor = "rgba(85, 112, 155, 0.34)";
+          ctx.shadowColor = "rgba(105, 92, 76, 0.32)";
           ctx.shadowBlur = f.layer === 0 ? 2 : 4;
           ctx.fill();
           ctx.restore();
@@ -1663,7 +1663,7 @@
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
         ctx.fillStyle = `rgba(255, 255, 255, ${(p.life * 0.92).toFixed(2)})`;
-        ctx.shadowColor = "rgba(85, 112, 155, 0.28)";
+        ctx.shadowColor = "rgba(105, 92, 76, 0.28)";
         ctx.shadowBlur = 3;
         ctx.fill();
         ctx.restore();

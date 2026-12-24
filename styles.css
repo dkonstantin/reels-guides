@@ -4,18 +4,18 @@
    ========================================================================== */
 
 :root {
-  --bg: #E0E5EE;
+  --bg: #ECEAE4;
   --surface: #FFFFFF;
-  --surface-subtle: #EEF1F6;
-  --surface-hover: #FCFDFF;
+  --surface-subtle: #F3F1EC;
+  --surface-hover: #FCFBFA;
   --surface-elevated: #FFFFFF;
 
-  --text: #111216;
-  --text-secondary: #4B5160;
-  --text-muted: #707787;
+  --text: #141312;
+  --text-secondary: #57534E;
+  --text-muted: #7E7972;
 
-  --border: rgba(17, 24, 39, 0.11);
-  --border-strong: rgba(17, 24, 39, 0.2);
+  --border: rgba(20, 19, 18, 0.09);
+  --border-strong: rgba(20, 19, 18, 0.16);
 
   --accent: #E54530;
   --accent-hover: #CE3723;
@@ -79,10 +79,10 @@ body.modal-open {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 72% 38% at 50% -10%, rgba(255, 206, 128, 0.16), transparent 56%),
-    radial-gradient(ellipse 56% 32% at 14% 14%, rgba(229, 69, 48, 0.06), transparent 60%),
-    radial-gradient(ellipse 56% 32% at 86% 16%, rgba(22, 163, 74, 0.06), transparent 60%),
-    linear-gradient(180deg, #CBD4E3 0%, #D6DEEA 45%, #CFD7E5 100%);
+    radial-gradient(ellipse 72% 40% at 50% -10%, rgba(255, 198, 118, 0.26), transparent 58%),
+    radial-gradient(ellipse 52% 32% at 14% 16%, rgba(229, 69, 48, 0.06), transparent 60%),
+    radial-gradient(ellipse 52% 32% at 86% 18%, rgba(22, 163, 74, 0.05), transparent 60%),
+    linear-gradient(180deg, #E8E5DE 0%, #EFECE6 46%, #E9E6DF 100%);
 }
 
 .snow-canvas {
@@ -118,7 +118,7 @@ body.modal-open {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(213, 220, 232, 0.84);
+  background: rgba(235, 232, 226, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
