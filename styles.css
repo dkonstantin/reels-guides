@@ -1,18 +1,17 @@
 /* ==========================================================================
-   Dark Studio Editorial System (Styled after @alexeev.reels #03 Dark Look)
-   High contrast, zero border clutter, clear focal hierarchy, Emil Kowalski motion
+   Dark Studio Visual Gallery System
+   Centered clean hero, zero numbers/clutter, bespoke artwork + title cards
    ========================================================================== */
 
 :root {
-  --bg: #090A0D;
-  --surface: #12141A;
-  --surface-hover: #181B23;
-  --surface-elevated: #1A1D26;
-  --surface-deep: #0D0F14;
+  --bg: #08090C;
+  --surface: #111319;
+  --surface-hover: #171A23;
+  --surface-elevated: #1A1E28;
 
-  --text: #F5F6F8;
-  --text-secondary: #9CA2AE;
-  --text-muted: #686F7D;
+  --text: #F6F7F9;
+  --text-secondary: #989FA9;
+  --text-muted: #656C7A;
 
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
@@ -20,7 +19,7 @@
   --accent: #F04E37;
   --accent-hover: #FF624B;
   --accent-soft: rgba(240, 78, 55, 0.14);
-  --accent-border: rgba(240, 78, 55, 0.38);
+  --accent-border: rgba(240, 78, 55, 0.36);
 
   --green: #22C55E;
   --green-soft: rgba(34, 197, 94, 0.14);
@@ -63,19 +62,18 @@ body.modal-open {
   overflow: hidden;
 }
 
-/* Signature Soft Overhead Studio Beam (Echoes Reels #03) */
 .studio-glow {
   position: fixed;
   inset: 0;
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 74% 38% at 50% -8%, rgba(240, 78, 55, 0.14), rgba(255, 255, 255, 0.03) 44%, transparent 72%);
+    radial-gradient(ellipse 68% 34% at 50% -6%, rgba(240, 78, 55, 0.13), rgba(255, 255, 255, 0.025) 45%, transparent 72%);
 }
 
 .container {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 0 18px;
 }
@@ -87,20 +85,20 @@ body.modal-open {
 }
 
 /* ==========================================================================
-   Minimalist Topbar + Collapsible Search
+   Topbar + Hidden Search Drawer
    ========================================================================== */
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(9, 10, 13, 0.82);
+  background: rgba(8, 9, 12, 0.84);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--border);
 }
 
 .topbar-inner {
-  height: 58px;
+  height: 56px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -116,8 +114,8 @@ body.modal-open {
 }
 
 .brand-dot {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--accent);
   box-shadow: 0 0 12px rgba(240, 78, 55, 0.7);
@@ -125,8 +123,8 @@ body.modal-open {
 
 .brand-name {
   font-weight: 800;
-  font-size: 14.5px;
-  letter-spacing: 0.08em;
+  font-size: 14px;
+  letter-spacing: 0.09em;
 }
 
 .topbar-actions {
@@ -136,8 +134,8 @@ body.modal-open {
 }
 
 .topbar-icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
@@ -163,13 +161,13 @@ body.modal-open {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 38px;
+  height: 36px;
   padding: 0 14px;
   border-radius: 10px;
   background: var(--text);
-  color: #090A0D;
+  color: #08090C;
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 800;
   transition: background 150ms ease, color 150ms ease, transform 120ms ease-out;
 }
@@ -183,10 +181,9 @@ body.modal-open {
   transform: scale(0.96);
 }
 
-/* Collapsible Search Drawer */
 .search-drawer {
   border-top: 1px solid var(--border);
-  background: rgba(14, 16, 21, 0.96);
+  background: rgba(13, 15, 20, 0.97);
   animation: slideDown 180ms var(--ease-out-quint) both;
 }
 
@@ -214,14 +211,14 @@ body.modal-open {
 
 .search-input {
   width: 100%;
-  height: 42px;
-  padding: 0 38px 0 40px;
+  height: 40px;
+  padding: 0 36px 0 38px;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
   color: var(--text);
   font-family: inherit;
-  font-size: 14.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -239,8 +236,8 @@ body.modal-open {
   right: 8px;
   top: 50%;
   transform: translateY(-50%);
-  width: 26px;
-  height: 26px;
+  width: 25px;
+  height: 25px;
   border: 0;
   border-radius: 6px;
   background: var(--surface-elevated);
@@ -256,7 +253,7 @@ body.modal-open {
   background: transparent;
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   cursor: pointer;
   padding: 6px 4px;
@@ -267,46 +264,30 @@ body.modal-open {
 }
 
 /* ==========================================================================
-   Compact Studio Hero (Above-the-Fold Focus -> Cards Immediately Visible)
+   Clean Centered Hero (High Up, Tight, Calm)
    ========================================================================== */
 .hero {
-  padding: 24px 0 18px;
+  padding: 26px 0 22px;
 }
 
 @media (min-width: 768px) {
   .hero {
-    padding: 38px 0 26px;
+    padding: 40px 0 30px;
   }
 }
 
-.hero-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-
-.hero-copy {
-  max-width: 620px;
-  min-width: 0;
-}
-
-.hero-eyebrow {
-  margin: 0 0 10px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--accent);
+.hero-centered {
+  text-align: center;
+  max-width: 680px;
 }
 
 .hero-title {
   margin: 0 0 10px;
-  font-size: clamp(28px, 6vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(28px, 6.2vw, 46px);
+  line-height: 1.1;
   font-weight: 800;
   letter-spacing: -0.03em;
-  color: var(--text);
+  color: #FFFFFF;
 }
 
 .serif-accent {
@@ -319,84 +300,31 @@ body.modal-open {
 }
 
 .hero-lead {
-  margin: 0;
+  margin: 0 auto;
+  max-width: 500px;
   font-size: 14.8px;
-  line-height: 1.55;
+  line-height: 1.5;
   color: var(--text-secondary);
-  max-width: 520px;
-}
-
-.hero-portrait {
-  position: relative;
-  flex-shrink: 0;
-  width: 96px;
-  height: 102px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-radius: 20px;
-  background: linear-gradient(180deg, rgba(240, 78, 55, 0.16) 0%, rgba(18, 20, 26, 0.92) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-}
-
-@media (min-width: 768px) {
-  .hero-portrait {
-    width: 156px;
-    height: 164px;
-    border-radius: 26px;
-  }
-}
-
-.portrait-halo {
-  position: absolute;
-  inset: -20%;
-  background: radial-gradient(circle at 50% 35%, rgba(240, 78, 55, 0.28), transparent 65%);
-  pointer-events: none;
-}
-
-.portrait-img {
-  position: relative;
-  z-index: 1;
-  width: 94%;
-  height: auto;
-  display: block;
-  object-fit: contain;
 }
 
 /* ==========================================================================
-   Guides Section: Strong Focal Hierarchy (Featured Top 2 + Clean 12 Index)
+   Visual Gallery Cards (ONLY Cover Artwork + Clean Short Title)
    ========================================================================== */
 .guides-section {
-  padding: 6px 0 48px;
+  padding: 4px 0 52px;
 }
 
-.section-head {
+.search-status-bar {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
-.section-head-all {
-  margin-top: 30px;
-}
-
-.section-label {
-  margin: 0;
-  font-size: 12.5px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
+.search-status-text {
+  font-size: 13.5px;
+  font-weight: 700;
   color: var(--text-secondary);
-  white-space: nowrap;
-}
-
-.section-hint {
-  font-size: 12.5px;
-  color: var(--text-muted);
-  white-space: nowrap;
 }
 
 .text-reset-btn {
@@ -404,131 +332,28 @@ body.modal-open {
   background: transparent;
   color: var(--accent);
   font-family: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
 }
 
-/* Featured Top 2 Cards (Immediate Focal Point) */
-.featured-grid {
+.guides-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 12px;
+  gap: 14px;
 }
 
-@media (min-width: 720px) {
-  .featured-grid {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 560px) {
+  .guides-grid {
+    grid-template-columns: repeat(2, 1fr);
     gap: 16px;
   }
 }
 
-.featured-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  text-align: left;
-  width: 100%;
-  padding: 20px;
-  border-radius: 18px;
-  border: 1px solid var(--accent-border);
-  background: linear-gradient(155deg, rgba(240, 78, 55, 0.14) 0%, var(--surface) 58%);
-  color: var(--text);
-  font-family: inherit;
-  cursor: pointer;
-  transition: transform 200ms var(--ease-out-quint), border-color 180ms ease, background 180ms ease;
-  animation: cardIn 340ms var(--ease-out-quint) var(--card-delay, 0ms) both;
-}
-
-.featured-card:hover {
-  transform: translateY(-3px);
-  border-color: var(--accent);
-  background: linear-gradient(155deg, rgba(240, 78, 55, 0.2) 0%, var(--surface-hover) 60%);
-}
-
-.featured-card:active {
-  transform: scale(0.985);
-}
-
-.featured-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 12px;
-}
-
-.featured-num {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: #FFFFFF;
-  background: var(--accent);
-  padding: 3px 9px;
-  border-radius: 7px;
-}
-
-.featured-tag {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: #FF9C8E;
-  letter-spacing: 0.04em;
-}
-
-.featured-title {
-  margin: 0 0 8px;
-  font-size: clamp(19px, 3vw, 22px);
-  line-height: 1.22;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  color: #FFFFFF;
-}
-
-.featured-summary {
-  margin: 0 0 16px;
-  font-size: 14px;
-  line-height: 1.5;
-  color: var(--text-secondary);
-  flex-grow: 1;
-}
-
-.featured-action {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #FFFFFF;
-}
-
-.featured-action svg {
-  color: var(--accent);
-  transition: transform 180ms var(--ease-out-quint);
-}
-
-.featured-card:hover .featured-action svg {
-  transform: translateX(4px);
-}
-
-/* Clean Minimal Guide Grid (3 Elements Only per Card -> Zero Eye Fatigue) */
-.guides-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 10px;
-}
-
-@media (min-width: 680px) {
-  .guides-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-  }
-}
-
-@media (min-width: 1020px) {
+@media (min-width: 960px) {
   .guides-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 18px;
   }
 }
 
@@ -537,65 +362,68 @@ body.modal-open {
   flex-direction: column;
   text-align: left;
   width: 100%;
-  padding: 18px;
-  border-radius: 16px;
+  padding: 0;
+  border-radius: 18px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
   font-family: inherit;
   cursor: pointer;
-  transition: transform 200ms var(--ease-out-quint), background 160ms ease, border-color 160ms ease;
-  animation: cardIn 320ms var(--ease-out-quint) var(--card-delay, 0ms) both;
+  overflow: hidden;
+  transition: transform 220ms var(--ease-out-quint), border-color 180ms ease, background 180ms ease, box-shadow 220ms var(--ease-out-quint);
+  animation: cardIn 340ms var(--ease-out-quint) var(--card-delay, 0ms) both;
 }
 
 .guide-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.22);
   background: var(--surface-hover);
-  border-color: var(--border-strong);
-  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
 }
 
 .guide-card:active {
   transform: scale(0.985);
 }
 
-.guide-card:focus-visible,
-.featured-card:focus-visible {
+.guide-card:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
-.card-top {
+/* Bespoke Studio Cover Stage (16:9.5) */
+.card-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9.5;
+  overflow: hidden;
+  background: #0B0D12;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-cover svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: transform 320ms var(--ease-out-quint);
+}
+
+.guide-card:hover .card-cover svg {
+  transform: scale(1.04);
+}
+
+.card-title-wrap {
+  padding: 15px 17px 17px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-
-.card-num {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.card-arrow {
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  transition: color 150ms ease, transform 180ms var(--ease-out-quint);
-}
-
-.guide-card:hover .card-arrow {
-  color: #FFFFFF;
-  transform: translateX(3px);
+  gap: 10px;
 }
 
 .card-title {
-  margin: 0 0 6px;
+  margin: 0;
   font-size: 16.5px;
   line-height: 1.28;
   font-weight: 800;
@@ -603,15 +431,15 @@ body.modal-open {
   color: #FFFFFF;
 }
 
-.card-summary {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.48;
-  color: var(--text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.card-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 180ms var(--ease-out-quint), color 160ms ease;
+}
+
+.guide-card:hover .card-chevron {
+  color: var(--accent);
+  transform: translateX(3px);
 }
 
 .empty-state {
@@ -655,13 +483,13 @@ body.modal-open {
 @media (min-width: 780px) {
   .closing-card {
     grid-template-columns: 1.4fr 0.6fr;
-    padding: 32px 34px;
+    padding: 30px 34px;
   }
 }
 
 .closing-title {
-  margin: 0 0 8px;
-  font-size: clamp(22px, 3.6vw, 28px);
+  margin: 0 0 6px;
+  font-size: clamp(21px, 3.6vw, 27px);
   line-height: 1.15;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -671,7 +499,6 @@ body.modal-open {
   margin: 0;
   color: var(--text-secondary);
   font-size: 14.5px;
-  max-width: 520px;
 }
 
 .closing-actions {
@@ -759,7 +586,7 @@ body.modal-open {
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(0, 0, 0, 0.76);
+  background: rgba(0, 0, 0, 0.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   display: flex;
@@ -837,27 +664,17 @@ body.modal-open {
 .modal-header-left {
   display: flex;
   align-items: center;
-  gap: 9px;
   min-width: 0;
 }
 
-.modal-num {
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--accent);
-  color: #FFFFFF;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.modal-cat {
-  font-size: 13px;
+.modal-cat-pill {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: #FF9485;
+  font-size: 12.5px;
   font-weight: 700;
-  color: var(--text-secondary);
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .modal-header-right {
@@ -947,14 +764,14 @@ body.modal-open {
   align-items: center;
   gap: 6px;
   height: 36px;
-  padding: 0 12px;
+  padding: 0 13px;
   border-radius: 9px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 600;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
   transition: border-color 140ms ease, background 140ms ease;
 }
@@ -965,7 +782,7 @@ body.modal-open {
 }
 
 /* ==========================================================================
-   Inside Modal: Steps, Prompts & Recreated UI Screens (Dark High-Contrast)
+   Inside Modal Content & Recreated UI Screens
    ========================================================================== */
 .guide-hero {
   margin-bottom: 22px;
@@ -1012,7 +829,6 @@ body.modal-open {
   flex-shrink: 0;
 }
 
-/* Step Cards */
 .steps-list {
   display: flex;
   flex-direction: column;
@@ -1071,7 +887,6 @@ body.modal-open {
   color: var(--text-secondary);
 }
 
-/* Note Callout */
 .note-box {
   padding: 14px 16px;
   border-radius: 14px;
@@ -1086,7 +901,6 @@ body.modal-open {
   color: #FF8E7E;
 }
 
-/* Copyable Prompts */
 .prompt-card {
   border-radius: 14px;
   border: 1px solid var(--border-strong);
@@ -1162,9 +976,6 @@ body.modal-open {
   color: #E2E5EC;
 }
 
-/* ==========================================================================
-   Recreated UI Mockups Inside Modals
-   ========================================================================== */
 .ui-frame {
   border-radius: 16px;
   border: 1px solid var(--border-strong);
@@ -1200,7 +1011,6 @@ body.modal-open {
   padding: 14px;
 }
 
-/* Interactive iOS Toggles (#01) */
 .ig-progress-row {
   display: flex;
   align-items: center;
@@ -1296,7 +1106,6 @@ body.modal-open {
   transform: translateX(19px);
 }
 
-/* Browser Mockup (#01 Desktop Step 5) */
 .browser-dots {
   display: inline-flex;
   gap: 5px;
@@ -1349,7 +1158,6 @@ body.modal-open {
   margin-top: 2px;
 }
 
-/* Pipeline & System Map (#02, #28) */
 .pipeline-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1415,7 +1223,6 @@ body.modal-open {
   color: var(--text);
 }
 
-/* Algorithm Chips (#08) */
 .chip-cloud {
   display: flex;
   flex-wrap: wrap;
@@ -1467,7 +1274,6 @@ body.modal-open {
   border-color: var(--green);
 }
 
-/* Safe Zone Reels Mockup (#09) */
 .safezone-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1527,7 +1333,6 @@ body.modal-open {
   line-height: 1.35;
 }
 
-/* Diff Grid (#10, #22, #23) */
 .diff-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -1577,7 +1382,6 @@ body.modal-open {
   color: #062110;
 }
 
-/* Data Table (#19, #23) */
 .data-table-wrap {
   overflow-x: auto;
   border-radius: 14px;
@@ -1631,7 +1435,6 @@ body.modal-open {
   color: #FFA79B;
 }
 
-/* Interactive Traffic Light (#20) */
 .traffic-widget {
   display: flex;
   flex-direction: column;
@@ -1760,7 +1563,6 @@ body.modal-open {
   color: var(--text-secondary);
 }
 
-/* Interactive 7-Day Warm-Up Checklist (#24) */
 .warmup-list {
   display: flex;
   flex-direction: column;
@@ -1827,7 +1629,6 @@ body.modal-open {
   color: var(--text-secondary);
 }
 
-/* Niche Tabs (#26) */
 .niche-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -1881,7 +1682,6 @@ body.modal-open {
   color: var(--text-secondary);
 }
 
-/* Instagram Profile Mockup (#27) */
 .ig-profile-mock {
   padding: 16px;
   background: var(--bg);
@@ -1894,24 +1694,21 @@ body.modal-open {
   margin-bottom: 12px;
 }
 
-.ig-avatar-ring {
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: var(--surface-elevated);
-  overflow: hidden;
-  flex-shrink: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-}
-
-.ig-avatar-ring img {
+.ig-avatar-monogram {
   width: 50px;
   height: 50px;
-  object-fit: cover;
-  object-position: top;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: linear-gradient(135deg, rgba(240, 78, 55, 0.25), #181B24);
+  color: #FFFFFF;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .ig-bio-lines {
@@ -1962,7 +1759,6 @@ body.modal-open {
   margin-right: 5px;
 }
 
-/* Modal CTA Box */
 .modal-cta-box {
   margin-top: 24px;
   padding: 16px;
@@ -1995,7 +1791,6 @@ body.modal-open {
   color: var(--text-secondary);
 }
 
-/* Toast */
 .toast-region {
   position: fixed;
   left: 50%;
@@ -2012,7 +1807,7 @@ body.modal-open {
   padding: 11px 16px;
   border-radius: 999px;
   background: #FFFFFF;
-  color: #090A0D;
+  color: #08090C;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.48);
   font-size: 13.5px;
   font-weight: 800;
@@ -2030,9 +1825,8 @@ body.modal-open {
   color: #16A34A;
 }
 
-/* Animations */
 .reveal {
-  animation: fadeUp 420ms var(--ease-out-quint) var(--delay, 0ms) both;
+  animation: fadeUp 400ms var(--ease-out-quint) var(--delay, 0ms) both;
 }
 
 @keyframes fadeUp {

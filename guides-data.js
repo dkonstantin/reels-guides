@@ -14,6 +14,7 @@ window.SITE_CONFIG = {
 window.GUIDES_DATA = [
   {
     id: "01",
+    cardTitle: "5 настроек охвата Instagram",
     category: "algorithms",
     categoryLabel: "Алгоритмы Reels",
     badge: "ХИТ · 5 UI",
@@ -57,6 +58,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "02",
+    cardTitle: "3D-мультики с телефона через Dot",
     category: "ai",
     categoryLabel: "Промпты и ИИ",
     badge: "3D С ТЕЛЕФОНА",
@@ -102,6 +104,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "03",
+    cardTitle: "10 готовых промптов для Reels",
     category: "ai",
     categoryLabel: "Промпты и ИИ",
     badge: "+10 ПРОМПТОВ",
@@ -170,6 +173,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "08",
+    cardTitle: "Ручная настройка алгоритмов",
     category: "algorithms",
     categoryLabel: "Алгоритмы Reels",
     badge: "8 ШАГОВ · UI",
@@ -228,6 +232,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "09",
+    cardTitle: "Альт-текст и 10 ключевых слов",
     category: "algorithms",
     categoryLabel: "Алгоритмы Reels",
     badge: "SEO REELS",
@@ -268,6 +273,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "10",
+    cardTitle: "Анти-робот промпт для ChatGPT",
     category: "ai",
     categoryLabel: "Промпты и ИИ",
     badge: "АНТИ-РОБОТ",
@@ -318,6 +324,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "19",
+    cardTitle: "3 источника вирусных идей",
     category: "ideas",
     categoryLabel: "Идеи и 3D",
     badge: "x5 ФИЛЬТР",
@@ -363,6 +370,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "20",
+    cardTitle: "Светофор проверки идеи",
     category: "ideas",
     categoryLabel: "Идеи и 3D",
     badge: "ИНТЕРАКТИВ",
@@ -396,6 +404,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "22",
+    cardTitle: "Работа с ИИ без банов в РФ",
     category: "ai",
     categoryLabel: "Промпты и ИИ",
     badge: "ГИГИЕНА ИИ",
@@ -429,6 +438,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "23",
+    cardTitle: "Минимальный стек нейросетей",
     category: "ai",
     categoryLabel: "Промпты и ИИ",
     badge: "ЭКОНОМИЯ",
@@ -462,6 +472,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "24",
+    cardTitle: "Прогрев нового аккаунта (1–7 дней)",
     category: "algorithms",
     categoryLabel: "Алгоритмы Reels",
     badge: "ЧЕК-ЛИСТ 1–7",
@@ -490,6 +501,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "26",
+    cardTitle: "15 идей 3D-разборов по нишам",
     category: "ideas",
     categoryLabel: "Идеи и 3D",
     badge: "15 ИДЕЙ 3D",
@@ -513,6 +525,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "27",
+    cardTitle: "Воронка Reels → Telegram",
     category: "funnel",
     categoryLabel: "Воронка и система",
     badge: "ШАБЛОНЫ",
@@ -568,6 +581,7 @@ window.GUIDES_DATA = [
   },
   {
     id: "28",
+    cardTitle: "Вся система контента на 1 схеме",
     category: "funnel",
     categoryLabel: "Воронка и система",
     badge: "ВСЯ СИСТЕМА",

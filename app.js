@@ -1,29 +1,31 @@
 /* ==========================================================================
-   Интерактивная логика библиотеки гайдов (Темный студийный стиль)
-   - Чистая иерархия: Топ-2 хита сверху + лаконичный список 12 остальных
-   - Скрытый по умолчанию поиск по иконке в шапке
-   - Deep-linking через URL hash (#01..#28)
-   - Воссозданные интерактивные UI-экраны внутри гайдов + копирование в 1 клик
+   Визуальная галерея гайдов (@alexeev.reels)
+   - Карточки: только кастомная студийная обложка + короткий заголовок
+   - Никаких внутренних номеров роликов в интерфейсе (deep-link #01 сохранен)
+   - Скрытый поиск в шапке
+   - Все 14 интерактивных разборов с UI-макетами и копированием в 1 клик
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const CONFIG = window.SITE_CONFIG || {};
-  const GUIDES = window.GUIDES_DATA || [];
-  const FEATURED_IDS = ["01", "03"];
+  const RAW_GUIDES = window.GUIDES_DATA || [];
+
+  // Order most popular guides first (01, 03, 02, 08, 09, 10, 20, 27, 24, 19, 26, 23, 22, 28)
+  const DISPLAY_ORDER = ["01", "03", "02", "08", "09", "10", "20", "27", "24", "19", "26", "23", "22", "28"];
+  const GUIDES = DISPLAY_ORDER
+    .map((id) => RAW_GUIDES.find((g) => g.id === id))
+    .filter(Boolean);
 
   // DOM References
-  const defaultCatalog = document.getElementById("defaultCatalog");
-  const featuredGrid = document.getElementById("featuredGrid");
-  const restGrid = document.getElementById("restGrid");
-  const searchResultsWrap = document.getElementById("searchResultsWrap");
+  const guidesGrid = document.getElementById("guidesGrid");
+  const searchStatusBar = document.getElementById("searchStatusBar");
   const searchResultsTitle = document.getElementById("searchResultsTitle");
-  const searchGrid = document.getElementById("searchGrid");
   const emptyState = document.getElementById("emptyState");
   const resetFilterBtn = document.getElementById("resetFilterBtn");
 
-  // Collapsible Search DOM
+  // Search Drawer DOM
   const toggleSearchBtn = document.getElementById("toggleSearchBtn");
   const searchDrawer = document.getElementById("searchDrawer");
   const searchInput = document.getElementById("searchInput");
@@ -32,15 +34,12 @@
 
   // Modal DOM
   const guideModal = document.getElementById("guideModal");
-  const modalNum = document.getElementById("modalNum");
   const modalCat = document.getElementById("modalCat");
   const modalBody = document.getElementById("modalBody");
   const closeModalBtn = document.getElementById("closeModalBtn");
   const copyGuideLinkBtn = document.getElementById("copyGuideLinkBtn");
   const prevGuideBtn = document.getElementById("prevGuideBtn");
   const nextGuideBtn = document.getElementById("nextGuideBtn");
-  const prevGuideLabel = document.getElementById("prevGuideLabel");
-  const nextGuideLabel = document.getElementById("nextGuideLabel");
 
   // Toast DOM
   const toastEl = document.getElementById("toast");
@@ -156,70 +155,349 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Clean 3-element standard card HTML (zero clutter)
-  function renderSimpleCard(g, idx) {
-    return `
-      <button type="button" class="guide-card" data-open-guide="${g.id}" style="--card-delay:${Math.min(idx * 24, 220)}ms">
-        <div class="card-top">
-          <span class="card-num">#${g.id}</span>
-          <span class="card-arrow">
-            <span>${esc(g.meta)}</span>
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </span>
-        </div>
-        <h3 class="card-title">${esc(g.title)}</h3>
-        <p class="card-summary">${esc(g.summary)}</p>
-      </button>`;
+  /* ========================================================================
+     14 Bespoke Dark-Studio Editorial Cover Artworks (Crisp 16:9.5 SVG)
+     Zero clutter, strong visual metaphor per guide, cohesive luxury lighting
+     ======================================================================== */
+  function buildCoverArt(id) {
+    switch (id) {
+      case "01": // 5 настроек охвата Instagram — glowing iOS toggles
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g01" cx="50%" cy="50%" r="58%">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.28"/>
+                <stop offset="65%" stop-color="#0D1017" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g01)"/>
+            <rect x="52" y="30" width="216" height="38" rx="12" fill="#151923" stroke="rgba(255,255,255,0.1)"/>
+            <rect x="68" y="45" width="96" height="8" rx="4" fill="rgba(255,255,255,0.22)"/>
+            <rect x="214" y="39" width="40" height="20" rx="10" fill="#22C55E"/>
+            <circle cx="244" cy="49" r="7" fill="#FFFFFF"/>
+
+            <rect x="42" y="76" width="236" height="44" rx="14" fill="#181D29" stroke="rgba(34,197,94,0.48)" stroke-width="1.3"/>
+            <rect x="60" y="90" width="116" height="9" rx="4.5" fill="#FFFFFF" fill-opacity="0.9"/>
+            <rect x="60" y="105" width="70" height="5" rx="2.5" fill="#22C55E" fill-opacity="0.65"/>
+            <rect x="216" y="86" width="46" height="24" rx="12" fill="#22C55E"/>
+            <circle cx="250" cy="98" r="8.5" fill="#FFFFFF"/>
+
+            <rect x="58" y="128" width="204" height="34" rx="11" fill="#141821" stroke="rgba(255,255,255,0.08)"/>
+            <rect x="74" y="142" width="84" height="7" rx="3.5" fill="rgba(255,255,255,0.2)"/>
+            <rect x="210" y="136" width="38" height="18" rx="9" fill="#22C55E" fill-opacity="0.85"/>
+            <circle cx="239" cy="145" r="6.5" fill="#FFFFFF"/>
+          </svg>`;
+
+      case "03": // 10 готовых промптов — ChatGPT prompt cards + coral 10x
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g03" cx="55%" cy="48%" r="58%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.32"/>
+                <stop offset="68%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g03)"/>
+            <rect x="52" y="34" width="176" height="50" rx="14" fill="#161A24" stroke="rgba(255,255,255,0.12)"/>
+            <rect x="68" y="50" width="96" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.82"/>
+            <rect x="68" y="64" width="132" height="6" rx="3" fill="rgba(255,255,255,0.24)"/>
+            <rect x="92" y="98" width="176" height="56" rx="14" fill="#191D29" stroke="rgba(240,78,55,0.52)" stroke-width="1.3"/>
+            <rect x="108" y="114" width="110" height="8" rx="4" fill="#FFFFFF" fill-opacity="0.9"/>
+            <rect x="108" y="128" width="84" height="6" rx="3" fill="rgba(255,255,255,0.32)"/>
+            <rect x="206" y="42" width="64" height="40" rx="12" fill="#F04E37"/>
+            <text x="238" y="69" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="22">10</text>
+          </svg>`;
+
+      case "02": // 3D-мультики с телефона через Dot — phone -> cloud 3D cube
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g02" cx="62%" cy="48%" r="55%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.28"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g02)"/>
+            <!-- Phone -->
+            <rect x="64" y="42" width="64" height="106" rx="14" fill="#151923" stroke="rgba(255,255,255,0.24)" stroke-width="1.5"/>
+            <rect x="86" y="50" width="20" height="3.5" rx="1.75" fill="rgba(255,255,255,0.25)"/>
+            <circle cx="96" cy="95" r="14" fill="rgba(240,78,55,0.2)" stroke="#F04E37" stroke-width="1.5"/>
+            <polygon points="93,89 103,95 93,101" fill="#F04E37"/>
+            <!-- Connection beam -->
+            <path d="M134 95 H172" stroke="#F04E37" stroke-width="2" stroke-dasharray="4 4" stroke-linecap="round"/>
+            <!-- 3D Isometric Cube -->
+            <polygon points="216,46 258,70 216,94 174,70" fill="#23293A" stroke="#FF7B68" stroke-width="1.4"/>
+            <polygon points="174,70 216,94 216,142 174,118" fill="#161A25" stroke="rgba(255,255,255,0.2)" stroke-width="1.2"/>
+            <polygon points="258,70 216,94 216,142 258,118" fill="#1D2231" stroke="rgba(240,78,55,0.55)" stroke-width="1.2"/>
+            <text x="216" y="76" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="14">3D</text>
+          </svg>`;
+
+      case "08": // Ручная настройка алгоритмов — radar + clean chips
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g08" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g08)"/>
+            <circle cx="160" cy="95" r="72" stroke="rgba(255,255,255,0.07)" stroke-width="1.2"/>
+            <circle cx="160" cy="95" r="46" stroke="rgba(255,255,255,0.1)" stroke-width="1.2"/>
+            <rect x="60" y="54" width="90" height="30" rx="15" fill="rgba(34,197,94,0.18)" stroke="#22C55E" stroke-width="1.3"/>
+            <text x="105" y="73" text-anchor="middle" fill="#8AF0B8" font-family="Manrope,sans-serif" font-weight="700" font-size="12">Reels</text>
+            <rect x="166" y="48" width="96" height="30" rx="15" fill="rgba(34,197,94,0.18)" stroke="#22C55E" stroke-width="1.3"/>
+            <text x="214" y="67" text-anchor="middle" fill="#8AF0B8" font-family="Manrope,sans-serif" font-weight="700" font-size="12">Нейросети</text>
+            <rect x="78" y="106" width="84" height="30" rx="15" fill="#161922" stroke="rgba(255,255,255,0.1)"/>
+            <line x1="94" y1="121" x2="146" y2="121" stroke="#F04E37" stroke-width="2" stroke-linecap="round"/>
+            <rect x="176" y="104" width="88" height="30" rx="15" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" stroke-width="1.3"/>
+            <text x="220" y="123" text-anchor="middle" fill="#BAE6FD" font-family="Manrope,sans-serif" font-weight="700" font-size="12">Ниша</text>
+          </svg>`;
+
+      case "09": // Альт-текст и 10 ключевых слов — Reels safe zone frame
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g09" cx="50%" cy="52%" r="55%">
+                <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.25"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g09)"/>
+            <rect x="116" y="20" width="88" height="150" rx="16" fill="#141822" stroke="rgba(255,255,255,0.22)" stroke-width="1.4"/>
+            <rect x="125" y="30" width="70" height="106" rx="8" stroke="#F59E0B" stroke-width="1.5" stroke-dasharray="4 4"/>
+            <text x="160" y="88" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="16">ALT</text>
+            <rect x="126" y="143" width="68" height="16" rx="5" fill="rgba(240,78,55,0.25)" stroke="#F04E37" stroke-width="1"/>
+            <rect x="134" y="149" width="52" height="4" rx="2" fill="#FFB2A6"/>
+          </svg>`;
+
+      case "10": // Анти-робот промпт — Robot flat vs Live human audio wave
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g10" cx="65%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.24"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g10)"/>
+            <!-- Left dimmed bot -->
+            <rect x="38" y="46" width="112" height="98" rx="14" fill="#141720" stroke="rgba(240,78,55,0.32)"/>
+            <path d="M56 95 H74 V80 H92 V110 H110 V95 H132" stroke="#F04E37" stroke-opacity="0.6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="56" y1="62" x2="132" y2="128" stroke="#F04E37" stroke-width="2" stroke-opacity="0.7" stroke-linecap="round"/>
+            <!-- Right crisp live voice wave -->
+            <rect x="170" y="46" width="112" height="98" rx="14" fill="#151D22" stroke="rgba(34,197,94,0.55)" stroke-width="1.3"/>
+            <rect x="190" y="83" width="6" height="24" rx="3" fill="#22C55E"/>
+            <rect x="204" y="68" width="6" height="54" rx="3" fill="#22C55E"/>
+            <rect x="218" y="58" width="6" height="74" rx="3" fill="#4ADE80"/>
+            <rect x="232" y="72" width="6" height="46" rx="3" fill="#22C55E"/>
+            <rect x="246" y="79" width="6" height="32" rx="3" fill="#22C55E"/>
+            <rect x="260" y="88" width="6" height="14" rx="3" fill="#22C55E" fill-opacity="0.7"/>
+          </svg>`;
+
+      case "19": // 3 источника вирусных идей — Outlier x5 bar chart
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g19" cx="65%" cy="40%" r="55%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.32"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g19)"/>
+            <line x1="52" y1="150" x2="268" y2="150" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>
+            <rect x="66" y="116" width="32" height="34" rx="8" fill="#1D212D"/>
+            <rect x="112" y="106" width="32" height="44" rx="8" fill="#1D212D"/>
+            <rect x="158" y="122" width="32" height="28" rx="8" fill="#1D212D"/>
+            <rect x="204" y="42" width="42" height="108" rx="10" fill="#F04E37"/>
+            <text x="225" y="74" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="16">x5</text>
+          </svg>`;
+
+      case "20": // Светофор проверки идеи — Sculpted 3D-lit Traffic Light
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g20" cx="50%" cy="68%" r="52%">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.3"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g20)"/>
+            <rect x="128" y="24" width="64" height="142" rx="32" fill="#151822" stroke="rgba(255,255,255,0.18)" stroke-width="1.5"/>
+            <circle cx="160" cy="56" r="15" fill="#F04E37" fill-opacity="0.32" stroke="#F04E37" stroke-width="1.5"/>
+            <circle cx="160" cy="95" r="15" fill="#F59E0B" fill-opacity="0.32" stroke="#F59E0B" stroke-width="1.5"/>
+            <circle cx="160" cy="134" r="16" fill="#22C55E"/>
+            <circle cx="160" cy="134" r="24" stroke="#22C55E" stroke-opacity="0.3" stroke-width="2"/>
+          </svg>`;
+
+      case "22": // Работа с ИИ без банов — Matte Security Shield
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g22" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.24"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g22)"/>
+            <path d="M160 30 L214 52 V96 C214 132 190 154 160 164 C130 154 106 132 106 96 V52 L160 30 Z" fill="#151923" stroke="rgba(34,197,94,0.6)" stroke-width="1.6"/>
+            <path d="M140 97 L154 111 L182 81" stroke="#22C55E" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>`;
+
+      case "23": // Минимальный стек нейросетей — Crossed high cost -> 1 clean tile
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g23" cx="62%" cy="55%" r="55%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.26"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g23)"/>
+            <rect x="48" y="42" width="128" height="44" rx="12" fill="#151822" stroke="rgba(255,255,255,0.1)"/>
+            <text x="112" y="69" text-anchor="middle" fill="#6E7584" font-family="JetBrains Mono,monospace" font-weight="600" font-size="16">15 000 ₽</text>
+            <line x1="68" y1="64" x2="156" y2="64" stroke="#F04E37" stroke-width="2.5" stroke-linecap="round"/>
+            <rect x="132" y="102" width="140" height="50" rx="14" fill="#1A1F2B" stroke="#22C55E" stroke-width="1.4"/>
+            <text x="202" y="133" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="17">1 стек</text>
+          </svg>`;
+
+      case "24": // Прогрев нового аккаунта (1–7 дней) — 7-day ascending curve
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g24" cx="65%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#22C55E" stop-opacity="0.28"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g24)"/>
+            <path d="M52 138 L92 128 L132 116 L172 96 L212 78 L264 52" stroke="#22C55E" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="52" cy="138" r="5" fill="#1F2937" stroke="#22C55E" stroke-width="2"/>
+            <circle cx="132" cy="116" r="5" fill="#1F2937" stroke="#22C55E" stroke-width="2"/>
+            <circle cx="212" cy="78" r="5" fill="#1F2937" stroke="#22C55E" stroke-width="2"/>
+            <circle cx="264" cy="52" r="8" fill="#22C55E"/>
+            <rect x="52" y="42" width="76" height="28" rx="9" fill="#151B22" stroke="rgba(34,197,94,0.4)"/>
+            <text x="90" y="60" text-anchor="middle" fill="#8AF0B8" font-family="JetBrains Mono,monospace" font-weight="600" font-size="12">1 → 7 ДН</text>
+          </svg>`;
+
+      case "26": // 15 идей 3D-разборов — Isometric Cutaway Core
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g26" cx="50%" cy="50%" r="55%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.3"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g26)"/>
+            <!-- Outer wireframe cube -->
+            <polygon points="160,28 226,64 160,100 94,64" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" fill="rgba(255,255,255,0.03)"/>
+            <polygon points="94,64 160,100 160,162 94,126" stroke="rgba(255,255,255,0.2)" stroke-width="1.3" fill="#141822"/>
+            <polygon points="226,64 160,100 160,162 226,126" stroke="rgba(255,255,255,0.24)" stroke-width="1.3" fill="#191E2B"/>
+            <!-- Glowing inner cutaway cube -->
+            <polygon points="160,64 192,82 160,100 128,82" fill="#FF7966"/>
+            <polygon points="128,82 160,100 160,132 128,114" fill="#D93F2B"/>
+            <polygon points="192,82 160,100 160,132 192,114" fill="#F04E37"/>
+          </svg>`;
+
+      case "27": // Воронка Reels -> Telegram — 3-step glowing arc
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g27" cx="50%" cy="50%" r="58%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.28"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g27)"/>
+            <path d="M96 95 H224" stroke="rgba(255,255,255,0.2)" stroke-width="2" stroke-dasharray="5 5"/>
+            <!-- Reels Play Node -->
+            <rect x="44" y="69" width="52" height="52" rx="15" fill="#161A24" stroke="rgba(255,255,255,0.2)"/>
+            <polygon points="65,86 80,95 65,104" fill="#FFFFFF"/>
+            <!-- Center CTA Node -->
+            <rect x="128" y="75" width="64" height="40" rx="12" fill="#F04E37"/>
+            <text x="160" y="99" text-anchor="middle" fill="#FFFFFF" font-family="JetBrains Mono,monospace" font-weight="600" font-size="12">СТАРТ</text>
+            <!-- Telegram Node -->
+            <rect x="224" y="69" width="52" height="52" rx="15" fill="#161A24" stroke="#38BDF8" stroke-width="1.5"/>
+            <path d="M261 84 L238 94 L247 97 L251 106 L261 84 Z" fill="#38BDF8"/>
+          </svg>`;
+
+      case "28": // Вся система контента на 1 схеме — 2x2 connected circuit
+        return `
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="g28" cx="50%" cy="50%" r="56%">
+                <stop offset="0%" stop-color="#F04E37" stop-opacity="0.24"/>
+                <stop offset="70%" stop-color="#0B0D12" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <rect width="320" height="190" fill="#0B0D12"/>
+            <rect width="320" height="190" fill="url(#g28)"/>
+            <path d="M138 64 H182 M138 126 H182 M96 86 V104 M224 86 V104" stroke="#F04E37" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+            <rect x="54" y="42" width="84" height="44" rx="12" fill="#171B26" stroke="rgba(240,78,55,0.6)"/>
+            <text x="96" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Идеи x5</text>
+            <rect x="182" y="42" width="84" height="44" rx="12" fill="#171B26" stroke="rgba(255,255,255,0.16)"/>
+            <text x="224" y="68" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Dot</text>
+            <rect x="54" y="104" width="84" height="44" rx="12" fill="#171B26" stroke="rgba(255,255,255,0.16)"/>
+            <text x="96" y="130" text-anchor="middle" fill="#FFFFFF" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Notion</text>
+            <rect x="182" y="104" width="84" height="44" rx="12" fill="#171B26" stroke="rgba(34,197,94,0.55)"/>
+            <text x="224" y="130" text-anchor="middle" fill="#8AF0B8" font-family="Manrope,sans-serif" font-weight="800" font-size="13">Telegram</text>
+          </svg>`;
+
+      default:
+        return `<svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="320" height="190" fill="#0B0D12"/></svg>`;
+    }
   }
 
-  // Prominent top-2 focal card HTML
-  function renderFeaturedCard(g, idx) {
+  // Ultra-clean Visual Gallery Card: ONLY Cover Visual + Short Title
+  function renderGalleryCard(g, idx) {
+    const title = g.cardTitle || g.title;
     return `
-      <button type="button" class="featured-card" data-open-guide="${g.id}" style="--card-delay:${idx * 50}ms">
-        <div class="featured-top">
-          <span class="featured-num">#${g.id}</span>
-          <span class="featured-tag">${esc(g.meta)}</span>
+      <button type="button" class="guide-card" data-open-guide="${g.id}" style="--card-delay:${Math.min(idx * 24, 240)}ms">
+        <div class="card-cover">
+          ${buildCoverArt(g.id)}
         </div>
-        <h3 class="featured-title">${esc(g.title)}</h3>
-        <p class="featured-summary">${esc(g.summary)}</p>
-        <span class="featured-action">
-          <span>Открыть разбор</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-        </span>
+        <div class="card-title-wrap">
+          <h2 class="card-title">${esc(title)}</h2>
+          <svg class="card-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </div>
       </button>`;
   }
 
   function renderCatalog() {
     const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
 
-    if (!q) {
-      defaultCatalog.hidden = false;
-      searchResultsWrap.hidden = true;
+    const list = q
+      ? GUIDES.filter((g) => {
+          const hay = `${g.id} ${g.cardTitle || ""} ${g.title} ${g.summary} ${g.categoryLabel} ${g.keywords}`.toLowerCase();
+          return hay.includes(q);
+        })
+      : GUIDES;
 
-      const featured = FEATURED_IDS.map((id) => GUIDES.find((g) => g.id === id)).filter(Boolean);
-      const rest = GUIDES.filter((g) => !FEATURED_IDS.includes(g.id));
-
-      featuredGrid.innerHTML = featured.map((g, i) => renderFeaturedCard(g, i)).join("");
-      restGrid.innerHTML = rest.map((g, i) => renderSimpleCard(g, i)).join("");
-      return;
+    searchStatusBar.hidden = !q;
+    if (q) {
+      searchResultsTitle.textContent = `Найдено: ${list.length}`;
     }
 
-    defaultCatalog.hidden = true;
-    searchResultsWrap.hidden = false;
-
-    const matches = GUIDES.filter((g) => {
-      const hay = `${g.id} #${g.id} ${g.title} ${g.summary} ${g.categoryLabel} ${g.keywords}`.toLowerCase();
-      return hay.includes(q);
-    });
-
-    searchResultsTitle.textContent = `Найдено: ${matches.length}`;
-
-    if (matches.length === 0) {
-      searchGrid.innerHTML = "";
+    if (list.length === 0) {
+      guidesGrid.innerHTML = "";
       emptyState.hidden = false;
     } else {
       emptyState.hidden = true;
-      searchGrid.innerHTML = matches.map((g, i) => renderSimpleCard(g, i)).join("");
+      guidesGrid.innerHTML = list.map((g, i) => renderGalleryCard(g, i)).join("");
     }
   }
 
@@ -234,7 +512,7 @@
   }
 
   /* ========================================================================
-     Recreated Interactive UI Screens Inside Modals (Unified Dark Contrast)
+     Recreated Interactive UI Screens Inside Modals
      ======================================================================== */
   function buildWidgetHtml(widgetName) {
     switch (widgetName) {
@@ -359,7 +637,7 @@
                 </div>
                 <div style="align-self:flex-end;max-width:92%;padding:11px 13px;border-radius:14px 14px 4px 14px;background:#1B1E28;border:1px solid var(--border);font-size:13px;">
                   <div style="font-family:var(--font-mono);font-size:10.5px;color:#FF8E7E;margin-bottom:4px;">ЗАПРОС 2 · СЦЕНАРИЙ НА 30 СЕК</div>
-                  Выбери самый сильный вопрос №2 и напиши сценарий на 30 секунд: цепляющая 1-я фраза, без терминов, в конце открытый вопрос для комментариев.
+                  Выбери самый сильный вопрос и напиши сценарий на 30 секунд: цепляющая 1-я фраза, без терминов, в конце открытый вопрос для комментариев.
                 </div>
               </div>
             </div>
@@ -633,7 +911,7 @@
                   <tr>
                     <td><strong>Сценарии и хуки</strong></td>
                     <td>2–3 отдельные подписки LLM</td>
-                    <td>ChatGPT + промпты из гайдов #03 и #10</td>
+                    <td>ChatGPT + готовые промпты из этой базы</td>
                   </tr>
                   <tr>
                     <td><strong>Монтаж и субтитры</strong></td>
@@ -657,11 +935,11 @@
 
       case "warmupChecklist24": {
         const days = [
-          { day: "ДЕНЬ 1", title: "Оформление без спешки", desc: "Понятное имя с ключом ниши, чистая аватарка, 3-строчная шапка и 5 настроек из гайда #01." },
+          { day: "ДЕНЬ 1", title: "Оформление без спешки", desc: "Понятное имя с ключом ниши, чистая аватарка, 3-строчная шапка и 5 базовых настроек охвата." },
           { day: "ДЕНЬ 1–2", title: "Обучение ленты (15–20 мин/день)", desc: "Смотри до конца, лайкай и сохраняй ролики строго в своей нише. Никаких случайных мемов." },
           { day: "ДЕНЬ 2", title: "Проверка статуса аккаунта", desc: "Настройки → Статус аккаунта → Рекомендации. Убедись, что горят все зеленые галочки." },
           { day: "ДЕНЬ 3", title: "Отказ от массовых действий", desc: "Не подписывайся на 100 человек подряд и не спамь комментариями — на новом профиле это сразу режет траст." },
-          { day: "ДЕНЬ 4", title: "Публикация 1-го ролика-крючка", desc: "Выложи прикладной ролик с сильной пользой (не «привет, я завел блог») + альт-текст и 10 ключей из #09." },
+          { day: "ДЕНЬ 4", title: "Публикация 1-го ролика-крючка", desc: "Выложи прикладной ролик с сильной пользой (не «привет, я завел блог») + альт-текст и 10 ключей." },
           { day: "ДЕНЬ 4 (1-Й ЧАС)", title: "Правило первого часа", desc: "Закрепи провокационный комментарий под СТАРТ и отвечай живыми фразами на каждый комментарий." },
           { day: "ДНИ 5–7", title: "Ровный темп публикаций", desc: "Выкладывай по 1–3 сильных ролика в день в стабильные слоты, не удаляя видео с низким стартом." }
         ];
@@ -795,9 +1073,7 @@
               </div>
               <div class="ig-profile-mock">
                 <div class="ig-profile-top">
-                  <div class="ig-avatar-ring">
-                    <img src="assets/character.png" alt="Аватар автора">
-                  </div>
+                  <div class="ig-avatar-monogram" aria-hidden="true">А</div>
                   <div>
                     <div style="font-weight:800;font-size:15px;color:#FFFFFF;">alexeev.reels</div>
                     <div style="font-size:12.5px;color:var(--text-secondary);">2D/3D Reels и ИИ с телефона</div>
@@ -806,7 +1082,7 @@
                 <div class="ig-bio-lines">
                   Делаю вирусные Reels с телефона без ПК и монтажа<br>
                   Настройки охватов, рабочие промпты и разборы<br>
-                  Все гайды из роликов по номерам — забирай ниже
+                  Все гайды из роликов — забирай по ссылке ниже
                 </div>
                 <div class="ig-bio-link">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
@@ -829,13 +1105,13 @@
             step: "БЛОК 01 · РАЗ В НЕДЕЛЮ",
             title: "Отбор тем (>= x5)",
             sub: "Доноры + споры + светофор",
-            detail: "Раз в неделю тратишь 1 час: находишь 10–15 роликов-доноров, которые пробили минимум x5 к норме, и проверяешь каждую тему через светофор (#20). Никакого угадывания."
+            detail: "Раз в неделю тратишь 1 час: находишь 10–15 роликов-доноров, которые пробили минимум x5 к норме, и проверяешь каждую тему через светофор. Никакого угадывания."
           },
           {
             step: "БЛОК 02 · В ОБЛАКЕ",
             title: "Сборка в ChatGPT Dot",
             sub: "Сценарий + сцены + озвучка + рендер",
-            detail: "С одного телефона запускаешь агента Dot с готовым ТЗ (#02) и анти-робот промптом (#10). Видео рендерится на облачном сервере, не нагружая твой смартфон."
+            detail: "С одного телефона запускаешь агента Dot с готовым ТЗ и анти-робот промптом. Видео рендерится на облачном сервере, не нагружая твой смартфон."
           },
           {
             step: "БЛОК 03 · ПОРЯДОК",
@@ -973,7 +1249,6 @@
       lastFocusedEl = document.activeElement;
     }
 
-    modalNum.textContent = `#${guide.id}`;
     modalCat.textContent = guide.categoryLabel;
     renderGuideContent(guide);
     modalBody.scrollTop = 0;
@@ -982,8 +1257,6 @@
     const nextGuide = GUIDES[(idx + 1) % GUIDES.length];
     prevGuideBtn.dataset.targetId = prevGuide.id;
     nextGuideBtn.dataset.targetId = nextGuide.id;
-    prevGuideLabel.textContent = `#${prevGuide.id}`;
-    nextGuideLabel.textContent = `#${nextGuide.id}`;
 
     if (updateHash) {
       history.replaceState(null, "", `#${guide.id}`);
@@ -1134,7 +1407,6 @@
     }
   });
 
-  // Search Drawer Controls
   toggleSearchBtn.addEventListener("click", () => {
     setSearchOpen(searchDrawer.hidden);
   });
@@ -1169,7 +1441,6 @@
     setSearchOpen(false);
   });
 
-  // Modal Controls
   closeModalBtn.addEventListener("click", () => closeGuide());
   guideModal.addEventListener("click", (e) => {
     if (e.target === guideModal) closeGuide();
@@ -1179,7 +1450,7 @@
   copyGuideLinkBtn.addEventListener("click", () => {
     if (!activeGuideId) return;
     const url = `${location.origin}${location.pathname}#${activeGuideId}`;
-    copyText(url, null, `Ссылка на гайд #${activeGuideId} скопирована`);
+    copyText(url, null, "Ссылка на гайд скопирована");
   });
 
   function checkHashOpen() {
@@ -1200,7 +1471,6 @@
     }
   });
 
-  // Boot
   initConfigLinks();
   renderCatalog();
   checkHashOpen();
