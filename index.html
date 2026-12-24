@@ -5,194 +5,138 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>База гайдов и промптов для Reels — Алексеев</title>
   <meta name="description" content="14 пошаговых гайдов из Reels: настройки охвата Instagram, промпты для ChatGPT, сборка 3D-видео с телефона, светофор проверки идей и простая воронка в Telegram.">
-  <meta name="theme-color" content="#F2EFE7">
+  <meta name="theme-color" content="#090A0D">
   <meta property="og:title" content="База гайдов и промптов для Reels — Алексеев">
   <meta property="og:description" content="Все чек-листы, макеты настроек и рабочие промпты из моих Reels в одном месте.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121316'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='20' text-anchor='middle' fill='%23D63329'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090A0D'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='20' text-anchor='middle' fill='%23F04E37'%3EA%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="paper-bg" aria-hidden="true"></div>
+  <div class="studio-glow" aria-hidden="true"></div>
 
-  <!-- Top Editorial Navigation -->
+  <!-- Minimalist Sticky Topbar -->
   <header class="topbar" id="topbar">
     <div class="container topbar-inner">
       <a href="#top" class="brand" aria-label="Наверх">
+        <span class="brand-dot" aria-hidden="true"></span>
         <span class="brand-name">АЛЕКСЕЕВ</span>
-        <span class="brand-stamp">БАЗА REELS</span>
       </a>
-      <nav class="topbar-actions" aria-label="Быстрые действия">
-        <button type="button" class="topbar-link" id="jumpToSearchBtn" aria-label="Поиск по гайдам">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <span class="topbar-search-label">Поиск</span>
+
+      <nav class="topbar-actions" aria-label="Навигация">
+        <button type="button" class="topbar-icon-btn" id="toggleSearchBtn" aria-label="Открыть поиск" aria-expanded="false" aria-controls="searchDrawer">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <a href="#" class="btn-tg-mini js-tg-channel" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
           <span>Telegram</span>
         </a>
       </nav>
     </div>
+
+    <!-- Collapsible Clean Search Bar (hidden by default) -->
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="container search-drawer-inner">
+        <div class="search-field">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="Номер ролика (#01, #09) или тема: промпт, охваты, Dot..."
+            autocomplete="off"
+            aria-label="Поиск по гайдам"
+          >
+          <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="Очистить поиск">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+          </button>
+        </div>
+        <button type="button" class="search-close-text" id="closeSearchBtn">Закрыть</button>
+      </div>
+    </div>
   </header>
 
   <main id="top">
-    <!-- Hero Section: Editorial Paper + Reels Visual Language -->
+    <!-- Compact High-Contrast Studio Hero -->
     <section class="hero">
-      <div class="container hero-grid">
+      <div class="container hero-inner">
         <div class="hero-copy">
-          <div class="hero-eyebrow-row reveal" style="--delay: 0ms">
-            <span class="stamp-red">ДОСТУП ПО СЛОВУ СТАРТ</span>
-            <span class="meta-pill">14 разборов · без воды</span>
-          </div>
-
-          <h1 class="hero-title reveal" style="--delay: 70ms">
-            Все гайды и промпты
-            <span class="serif-accent">
-              из моих Reels
-              <svg class="accent-underline" viewBox="0 0 240 16" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 11.5C58 4.2 152 2.8 237 9.8" stroke="#D63329" stroke-width="3.2" stroke-linecap="round"/>
-              </svg>
-            </span>
+          <p class="hero-eyebrow reveal" style="--delay: 0ms">БАЗА МАТЕРИАЛОВ · 14 РАЗБОРОВ</p>
+          <h1 class="hero-title reveal" style="--delay: 50ms">
+            Гайды и промпты<br><span class="serif-accent">из моих Reels</span>
           </h1>
-
-          <p class="hero-lead reveal" style="--delay: 140ms">
-            Настройки охвата Instagram, готовые промпты для ChatGPT, сборка видео с телефона и простая воронка в Telegram. Выбери номер из ролика — внутри макеты экранов, чек-листы и копирование в один клик.
+          <p class="hero-lead reveal" style="--delay: 100ms">
+            Выбери нужный номер ролика — внутри пошаговые макеты настроек, чек-листы и промпты с копированием в один клик.
           </p>
-
-          <div class="hero-cta-row reveal" style="--delay: 210ms">
-            <button type="button" class="btn btn-primary" data-open-guide="01">
-              <span>Открыть #01: 5 настроек охвата</span>
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-            </button>
-            <a href="#catalog" class="btn btn-outline">
-              <span>Ко всем 14 гайдам</span>
-            </a>
-          </div>
         </div>
 
-        <!-- Visual Stage: Directly echoes user's 2D editorial Reels -->
-        <div class="hero-stage reveal" style="--delay: 160ms" aria-label="Превью формата разборов">
-          <div class="stage-paper-card">
-            <div class="stage-card-top">
-              <span class="stage-caption-sans">больше не сливай</span>
-              <span class="stage-caption-serif">охваты</span>
-            </div>
-
-            <!-- Dark Obsidian Stats Card (Exact echo of Reels_27 & Reels_01 stats) -->
-            <div class="stats-dark-card">
-              <div class="stats-dark-head">
-                <span>Просмотры · #01</span>
-                <span class="stats-live-badge">5.6% сохр.</span>
-              </div>
-              <div class="stats-number-wrap">
-                <span class="stats-number">12 312</span>
-                <svg class="stats-oval" viewBox="0 0 180 68" fill="none" aria-hidden="true">
-                  <ellipse cx="90" cy="34" rx="84" ry="28" stroke="#D63329" stroke-width="3.2" transform="rotate(-2.5 90 34)"/>
-                </svg>
-              </div>
-              <div class="stats-chart-box">
-                <svg class="stats-chart-svg" viewBox="0 0 200 54" fill="none" aria-hidden="true">
-                  <line x1="0" y1="14" x2="200" y2="14" stroke="#E7E3DA" stroke-width="1"/>
-                  <line x1="0" y1="30" x2="200" y2="30" stroke="#E7E3DA" stroke-width="1"/>
-                  <line x1="0" y1="46" x2="200" y2="46" stroke="#E7E3DA" stroke-width="1"/>
-                  <path class="chart-line" d="M6 45 L32 41 L54 43 L80 35 L108 32 L134 22 L162 19 L190 9" stroke="#D63329" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                  <circle cx="190" cy="9" r="4.5" fill="#D63329"/>
-                </svg>
-              </div>
-            </div>
-
-            <!-- Red Speech Tag & Stamp -->
-            <div class="stage-callout">586 сохранений</div>
-            <div class="stage-stamp-mini">РЕКОМЕНДАЦИИ</div>
-
-            <!-- User's Real Character Cutout -->
-            <div class="stage-character-wrap">
-              <img src="assets/character.png" alt="Автор канала в черной водолазке" class="stage-character" width="262" height="280">
-            </div>
-          </div>
+        <div class="hero-portrait reveal" style="--delay: 120ms" aria-hidden="true">
+          <div class="portrait-halo"></div>
+          <img src="assets/character.png" alt="" class="portrait-img" width="180" height="192">
         </div>
       </div>
     </section>
 
-    <!-- Fast Navigation & Filter Dock -->
-    <section class="catalog-section" id="catalog">
+    <!-- Primary Content: Clean Focused Guide Hierarchy (Zero Filter Clutter) -->
+    <section class="guides-section" id="catalog">
       <div class="container">
-        <div class="controls-panel">
-          <div class="controls-top">
-            <div class="search-box">
-              <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-              <input
-                type="search"
-                id="searchInput"
-                class="search-input"
-                placeholder="Номер (#01, #09) или тема: промпт, охваты, Dot..."
-                autocomplete="off"
-                aria-label="Поиск по гайдам"
-              >
-              <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="Очистить поиск">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-              </button>
-            </div>
 
-            <div class="category-tabs" role="tablist" aria-label="Категории гайдов" id="categoryTabs">
-              <button type="button" class="cat-tab is-active" role="tab" aria-selected="true" data-cat="all">Все <span class="cat-count">14</span></button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="algorithms">Алгоритмы <span class="cat-count">4</span></button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="ai">Промпты и ИИ <span class="cat-count">5</span></button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="ideas">Идеи и 3D <span class="cat-count">3</span></button>
-              <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="funnel">Воронка <span class="cat-count">2</span></button>
-            </div>
+        <!-- Default View: Featured Start + Full Index -->
+        <div id="defaultCatalog">
+          <div class="section-head">
+            <h2 class="section-label">С чего начать</h2>
+            <span class="section-hint">Топ по слову СТАРТ</span>
           </div>
 
-          <!-- Instant Number Strip for Viewers Coming Directly from Any Reel -->
-          <div class="quick-numbers" aria-label="Быстрый переход по номеру ролика">
-            <span class="quick-label">Номер ролика:</span>
-            <div class="quick-chips" id="quickNumberStrip"></div>
+          <div class="featured-grid" id="featuredGrid"></div>
+
+          <div class="section-head section-head-all">
+            <h2 class="section-label">Все разборы по номерам</h2>
+            <span class="section-hint">12 материалов</span>
+          </div>
+
+          <div class="guides-grid" id="restGrid"></div>
+        </div>
+
+        <!-- Search Results View (shown only when searching) -->
+        <div id="searchResultsWrap" hidden>
+          <div class="section-head">
+            <h2 class="section-label" id="searchResultsTitle">Результаты поиска</h2>
+            <button type="button" class="text-reset-btn" id="resetFilterBtn">Показать все 14</button>
+          </div>
+          <div class="guides-grid" id="searchGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <p class="empty-title">По этому запросу ничего не нашлось</p>
+            <p class="empty-sub">Попробуй ввести номер (например, 01 или 27) или сбрось поиск.</p>
           </div>
         </div>
 
-        <!-- Results Status -->
-        <div class="results-bar">
-          <p class="results-text" id="resultsText">Показано 14 гайдов</p>
-          <span class="results-hint">Нажми на любую карточку для открытия полного разбора</span>
-        </div>
-
-        <!-- 14 Editorial Guide Cards -->
-        <div class="guides-grid" id="guidesGrid" aria-live="polite"></div>
-
-        <!-- Empty Search State -->
-        <div class="empty-state" id="emptyState" hidden>
-          <p class="empty-title">По этому запросу ничего не нашлось</p>
-          <p class="empty-sub">Попробуй ввести номер ролика (например, 01 или 27) или сбрось фильтр.</p>
-          <button type="button" class="btn btn-outline" id="resetFilterBtn">Показать все 14 гайдов</button>
-        </div>
       </div>
     </section>
 
-    <!-- Bottom Dark Editorial CTA Band -->
+    <!-- Quiet High-Contrast Telegram CTA -->
     <section class="closing-cta">
       <div class="container">
         <div class="closing-card">
           <div class="closing-copy">
-            <span class="closing-stamp">ТЕЛЕГРАМ-КАНАЛ И ЗАПУСК</span>
             <h2 class="closing-title">
-              Новые связки и разборы
-              <span class="serif-accent-light">выходят сначала в Telegram</span>
+              Новые связки и разборы выходят в <span class="serif-accent">Telegram</span>
             </h2>
             <p class="closing-desc">
-              В канале — свежие промпты, обновления по алгоритмам и рабочие связки для сборки роликов с телефона. А если нужна готовая линейка 2D или 3D Reels для бизнеса под ключ — напиши напрямую.
+              В канале — свежие промпты и разборы алгоритмов. Нужна линейка 2D/3D Reels для бизнеса под ключ — напиши напрямую.
             </p>
           </div>
           <div class="closing-actions">
-            <a href="#" class="btn btn-red js-tg-channel" target="_blank" rel="noopener noreferrer">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-              <span>Перейти в Telegram-канал</span>
+            <a href="#" class="btn btn-accent js-tg-channel" target="_blank" rel="noopener noreferrer">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              <span>Перейти в Telegram</span>
             </a>
-            <a href="#" class="btn btn-dark-outline js-tg-dm" target="_blank" rel="noopener noreferrer">
-              <span>Обсудить Reels под ключ</span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            <a href="#" class="btn btn-ghost js-tg-dm" target="_blank" rel="noopener noreferrer">
+              <span>Reels под ключ</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
             </a>
           </div>
         </div>
@@ -202,12 +146,12 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="footer-brand">Алексеев · Библиотека материалов из Reels</p>
-      <p class="footer-legal">Instagram принадлежит компании Meta, которая признана экстремистской организацией и запрещена в России.</p>
+      <p class="footer-brand">Алексеев · База гайдов Reels</p>
+      <p class="footer-legal">Instagram принадлежит компании Meta, признанной экстремистской организацией и запрещенной в России.</p>
     </div>
   </footer>
 
-  <!-- Interactive Guide Reader Modal / Mobile Sheet -->
+  <!-- Guide Reader Modal / Mobile Sheet -->
   <div class="modal-backdrop" id="guideModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-sheet" id="modalSheet">
       <div class="modal-header">
@@ -217,37 +161,35 @@
         </div>
         <div class="modal-header-right">
           <button type="button" class="icon-btn" id="copyGuideLinkBtn" title="Скопировать прямую ссылку на гайд" aria-label="Скопировать ссылку на гайд">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
             <span class="icon-btn-label">Ссылка</span>
           </button>
           <button type="button" class="icon-btn icon-btn-close" id="closeModalBtn" aria-label="Закрыть гайд">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
           </button>
         </div>
       </div>
 
-      <div class="modal-body" id="modalBody">
-        <!-- Populated dynamically with rich guide content & recreated UI screens -->
-      </div>
+      <div class="modal-body" id="modalBody"></div>
 
       <div class="modal-footer">
         <button type="button" class="modal-nav-btn" id="prevGuideBtn">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-          <span id="prevGuideLabel">Предыдущий</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          <span id="prevGuideLabel">#28</span>
         </button>
         <button type="button" class="modal-nav-btn" id="nextGuideBtn">
-          <span id="nextGuideLabel">Следующий</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          <span id="nextGuideLabel">#02</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Tactile Copy / Action Toast -->
+  <!-- Tactile Copy Toast -->
   <div class="toast-region" aria-live="polite" aria-atomic="true">
     <div class="toast" id="toast" hidden>
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
-      <span id="toastText">Скопировано в буфер</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+      <span id="toastText">Скопировано</span>
     </div>
   </div>
 

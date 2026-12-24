@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Интерактивная логика библиотеки гайдов (@alexeev.reels)
-   - Поиск, фильтрация, быстрый прыжок по номеру (#01..#28)
-   - Deep-linking через URL hash (#01, #03, #20...) для ManyChat
-   - Воссозданные интерактивные UI-экраны внутри гайдов
-   - Копирование промптов и ссылок в 1 клик с тактильным toast
+   Интерактивная логика библиотеки гайдов (Темный студийный стиль)
+   - Чистая иерархия: Топ-2 хита сверху + лаконичный список 12 остальных
+   - Скрытый по умолчанию поиск по иконке в шапке
+   - Deep-linking через URL hash (#01..#28)
+   - Воссозданные интерактивные UI-экраны внутри гайдов + копирование в 1 клик
    ========================================================================== */
 
 (function () {
@@ -11,17 +11,24 @@
 
   const CONFIG = window.SITE_CONFIG || {};
   const GUIDES = window.GUIDES_DATA || [];
+  const FEATURED_IDS = ["01", "03"];
 
   // DOM References
-  const guidesGrid = document.getElementById("guidesGrid");
-  const quickNumberStrip = document.getElementById("quickNumberStrip");
-  const searchInput = document.getElementById("searchInput");
-  const searchClearBtn = document.getElementById("searchClearBtn");
-  const categoryTabs = document.getElementById("categoryTabs");
-  const resultsText = document.getElementById("resultsText");
+  const defaultCatalog = document.getElementById("defaultCatalog");
+  const featuredGrid = document.getElementById("featuredGrid");
+  const restGrid = document.getElementById("restGrid");
+  const searchResultsWrap = document.getElementById("searchResultsWrap");
+  const searchResultsTitle = document.getElementById("searchResultsTitle");
+  const searchGrid = document.getElementById("searchGrid");
   const emptyState = document.getElementById("emptyState");
   const resetFilterBtn = document.getElementById("resetFilterBtn");
-  const jumpToSearchBtn = document.getElementById("jumpToSearchBtn");
+
+  // Collapsible Search DOM
+  const toggleSearchBtn = document.getElementById("toggleSearchBtn");
+  const searchDrawer = document.getElementById("searchDrawer");
+  const searchInput = document.getElementById("searchInput");
+  const searchClearBtn = document.getElementById("searchClearBtn");
+  const closeSearchBtn = document.getElementById("closeSearchBtn");
 
   // Modal DOM
   const guideModal = document.getElementById("guideModal");
@@ -40,13 +47,12 @@
   const toastText = document.getElementById("toastText");
 
   // State
-  let activeCategory = "all";
   let searchQuery = "";
   let activeGuideId = null;
   let toastTimer = null;
   let lastFocusedEl = null;
 
-  // Interactive widget persistent states
+  // Interactive widget states
   const igSettingsState = [true, true, true, true, true];
   const algoJunkState = {
     "Случайные мемы": true,
@@ -82,7 +88,6 @@
     } catch (_) {}
   }
 
-  // Wire global Telegram links from CONFIG
   function initConfigLinks() {
     document.querySelectorAll(".js-tg-channel").forEach((el) => {
       el.href = CONFIG.telegramChannelUrl || "#";
@@ -92,7 +97,6 @@
     });
   }
 
-  // Toast helper
   function showToast(message) {
     if (!toastEl || !toastText) return;
     toastText.textContent = message;
@@ -111,7 +115,6 @@
     }, 2200);
   }
 
-  // Clipboard helper with fallback
   async function copyText(text, btnEl, successMsg) {
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -131,7 +134,7 @@
       document.body.removeChild(ta);
     }
 
-    showToast(successMsg || "Скопировано в буфер обмена");
+    showToast(successMsg || "Скопировано в буфер");
 
     if (btnEl) {
       const original = btnEl.innerHTML;
@@ -145,7 +148,6 @@
     }
   }
 
-  // Escape HTML
   function esc(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -154,113 +156,85 @@
       .replace(/"/g, "&quot;");
   }
 
-  // Render quick jump chips (#01 .. #28)
-  function renderQuickNumbers() {
-    if (!quickNumberStrip) return;
-    quickNumberStrip.innerHTML = GUIDES.map(
-      (g) =>
-        `<button type="button" class="quick-chip" data-open-guide="${g.id}" title="${esc(g.title)}">#${g.id}</button>`
-    ).join("");
-  }
-
-  // Schematic mini-preview inside each catalog card
-  function renderCardPreview(guide) {
-    if (guide.previewType === "toggles") {
-      return `
-        <div class="card-preview preview-dark">
-          <span>${esc(guide.previewText)}</span>
-          <span class="mini-toggles" aria-hidden="true">
-            <span class="mini-toggle"></span>
-            <span class="mini-toggle"></span>
-          </span>
-        </div>`;
-    }
-    if (guide.previewType === "traffic") {
-      return `
-        <div class="card-preview">
-          <span>${esc(guide.previewText)}</span>
-          <span class="mini-lights" aria-hidden="true">
-            <span class="mini-dot mini-dot-r"></span>
-            <span class="mini-dot mini-dot-y"></span>
-            <span class="mini-dot mini-dot-g"></span>
-          </span>
-        </div>`;
-    }
-    if (guide.previewType === "chat") {
-      return `
-        <div class="card-preview preview-dark">
-          <span>${esc(guide.previewText)}</span>
-          <span style="font-family:var(--font-mono);color:#FF8E87;font-size:11px;">10 шт.</span>
-        </div>`;
-    }
+  // Clean 3-element standard card HTML (zero clutter)
+  function renderSimpleCard(g, idx) {
     return `
-      <div class="card-preview">
-        <span>${esc(guide.previewText)}</span>
-      </div>`;
+      <button type="button" class="guide-card" data-open-guide="${g.id}" style="--card-delay:${Math.min(idx * 24, 220)}ms">
+        <div class="card-top">
+          <span class="card-num">#${g.id}</span>
+          <span class="card-arrow">
+            <span>${esc(g.meta)}</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+          </span>
+        </div>
+        <h3 class="card-title">${esc(g.title)}</h3>
+        <p class="card-summary">${esc(g.summary)}</p>
+      </button>`;
   }
 
-  // Filter guides
-  function getFilteredGuides() {
+  // Prominent top-2 focal card HTML
+  function renderFeaturedCard(g, idx) {
+    return `
+      <button type="button" class="featured-card" data-open-guide="${g.id}" style="--card-delay:${idx * 50}ms">
+        <div class="featured-top">
+          <span class="featured-num">#${g.id}</span>
+          <span class="featured-tag">${esc(g.meta)}</span>
+        </div>
+        <h3 class="featured-title">${esc(g.title)}</h3>
+        <p class="featured-summary">${esc(g.summary)}</p>
+        <span class="featured-action">
+          <span>Открыть разбор</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </span>
+      </button>`;
+  }
+
+  function renderCatalog() {
     const q = searchQuery.trim().toLowerCase().replace(/^#/, "");
-    return GUIDES.filter((g) => {
-      const catMatch = activeCategory === "all" || g.category === activeCategory;
-      if (!catMatch) return false;
-      if (!q) return true;
-      const hay = `${g.id} #${g.id} ${g.title} ${g.summary} ${g.categoryLabel} ${g.keywords}`.toLowerCase();
-      return hay.includes(q);
-    });
-  }
 
-  function pluralGuides(n) {
-    if (n % 10 === 1 && n % 100 !== 11) return `${n} гайд`;
-    if ([2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100)) return `${n} гайда`;
-    return `${n} гайдов`;
-  }
+    if (!q) {
+      defaultCatalog.hidden = false;
+      searchResultsWrap.hidden = true;
 
-  // Render grid
-  function renderGrid() {
-    const list = getFilteredGuides();
-    if (resultsText) {
-      resultsText.textContent = `Показано ${pluralGuides(list.length)}`;
-    }
-    if (!guidesGrid || !emptyState) return;
+      const featured = FEATURED_IDS.map((id) => GUIDES.find((g) => g.id === id)).filter(Boolean);
+      const rest = GUIDES.filter((g) => !FEATURED_IDS.includes(g.id));
 
-    if (list.length === 0) {
-      guidesGrid.innerHTML = "";
-      emptyState.hidden = false;
+      featuredGrid.innerHTML = featured.map((g, i) => renderFeaturedCard(g, i)).join("");
+      restGrid.innerHTML = rest.map((g, i) => renderSimpleCard(g, i)).join("");
       return;
     }
 
-    emptyState.hidden = true;
-    guidesGrid.innerHTML = list
-      .map((g, idx) => {
-        const badgeCls = g.badgeStyle === "dark" ? "card-badge card-badge-dark" : "card-badge";
-        return `
-          <button type="button" class="guide-card" data-open-guide="${g.id}" style="--card-delay:${Math.min(idx * 28, 260)}ms">
-            <div class="card-head">
-              <div class="card-head-left">
-                <span class="card-num">#${g.id}</span>
-                <span class="card-cat">${esc(g.categoryLabel)}</span>
-              </div>
-              <span class="${badgeCls}">${esc(g.badge)}</span>
-            </div>
-            <h3 class="card-title">${esc(g.title)}</h3>
-            <p class="card-summary">${esc(g.summary)}</p>
-            ${renderCardPreview(g)}
-            <div class="card-foot">
-              <span class="card-meta">${esc(g.meta)}</span>
-              <span class="card-cta">
-                <span>Открыть</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </span>
-            </div>
-          </button>`;
-      })
-      .join("");
+    defaultCatalog.hidden = true;
+    searchResultsWrap.hidden = false;
+
+    const matches = GUIDES.filter((g) => {
+      const hay = `${g.id} #${g.id} ${g.title} ${g.summary} ${g.categoryLabel} ${g.keywords}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    searchResultsTitle.textContent = `Найдено: ${matches.length}`;
+
+    if (matches.length === 0) {
+      searchGrid.innerHTML = "";
+      emptyState.hidden = false;
+    } else {
+      emptyState.hidden = true;
+      searchGrid.innerHTML = matches.map((g, i) => renderSimpleCard(g, i)).join("");
+    }
+  }
+
+  function setSearchOpen(open) {
+    searchDrawer.hidden = !open;
+    toggleSearchBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      searchInput.focus();
+    } else if (!searchQuery) {
+      searchInput.blur();
+    }
   }
 
   /* ========================================================================
-     Recreated Interactive UI Screens for All 14 Guides
+     Recreated Interactive UI Screens Inside Modals (Unified Dark Contrast)
      ======================================================================== */
   function buildWidgetHtml(widgetName) {
     switch (widgetName) {
@@ -268,9 +242,9 @@
         const items = [
           { path: "1 · Конфиденциальность аккаунта", title: "Показывать публичные фото и видео в поиске Google" },
           { path: "2 · Использование данных и качество медиа", title: "Загружать в наивысшем качестве (без сжатия)" },
-          { path: "3 · Reels -> Дополнительные параметры", title: "Рекомендовать и продвигать видео новым зрителям" },
-          { path: "4 · Reels -> Дополнительные параметры", title: "Разрешить репосты, пересылки и ремиксы" },
-          { path: "5 · ПК-браузер -> Редактировать профиль", title: "Рекомендовать мой профиль в похожих аккаунтах" }
+          { path: "3 · Reels → Дополнительные параметры", title: "Рекомендовать и продвигать видео новым зрителям" },
+          { path: "4 · Reels → Дополнительные параметры", title: "Разрешить репосты, пересылки и ремиксы" },
+          { path: "5 · ПК-браузер → Редактировать профиль", title: "Рекомендовать мой профиль в похожих аккаунтах" }
         ];
         const count = igSettingsState.filter(Boolean).length;
         const pct = Math.round((count / 5) * 100);
@@ -279,13 +253,13 @@
             <h3 class="guide-section-title">Интерактивный макет настроек (отмечай у себя)</h3>
             <div class="ui-frame">
               <div class="ui-bar">
-                <span>Настройки и действия · Instagram</span>
+                <span>Настройки · Instagram</span>
                 <span class="ui-bar-tag" id="igSettingsCounter">${count} из 5 включено</span>
               </div>
               <div class="ui-content">
                 <div class="ig-progress-row">
-                  <span>Статус готовности профиля к рекомендациям</span>
-                  <span style="color:#27C272;font-family:var(--font-mono)" id="igSettingsPct">${pct}%</span>
+                  <span>Готовность профиля к рекомендациям</span>
+                  <span style="color:var(--green);font-family:var(--font-mono)" id="igSettingsPct">${pct}%</span>
                 </div>
                 <div class="ig-progress-track">
                   <div class="ig-progress-fill" id="igSettingsBar" style="width:${pct}%"></div>
@@ -307,7 +281,7 @@
               </div>
             </div>
 
-            <div class="ui-frame ui-frame-light" style="margin-top:12px;">
+            <div class="ui-frame" style="margin-top:12px;">
               <div class="ui-bar">
                 <span class="browser-dots" aria-hidden="true"><span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span></span>
                 <span class="browser-url">instagram.com/accounts/edit/</span>
@@ -319,8 +293,8 @@
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
                   </span>
                   <div>
-                    <div style="font-weight:800;font-size:14px;margin-bottom:2px;">Показывать рекомендации аккаунтов в профилях</div>
-                    <div style="font-size:13px;color:var(--ink-muted);">Разрешает Instagram предлагать твой профиль людям, которые подписываются на похожих авторов. Прокрути страницу «Редактировать профиль» на компьютере до самого низа и проверь эту галочку.</div>
+                    <div style="font-weight:800;font-size:14px;color:#FFFFFF;margin-bottom:3px;">Показывать рекомендации аккаунтов в профилях</div>
+                    <div style="font-size:13px;color:var(--text-secondary);">Разрешает Instagram предлагать твой профиль зрителям похожих авторов. Прокрути страницу «Редактировать профиль» на компьютере до самого низа и проверь эту галочку.</div>
                   </div>
                 </div>
               </div>
@@ -341,7 +315,7 @@
                 <div class="pipeline-grid">
                   <div class="pipe-node is-active" style="cursor:default;">
                     <span class="pipe-step">01 · СМАРТФОН</span>
-                    <span class="pipe-title">ChatGPT -> Агент Dot</span>
+                    <span class="pipe-title">ChatGPT → Агент Dot</span>
                     <span class="pipe-sub">Отправляешь тему, формат 9:16 и лимит до 35 сек прямо с телефона.</span>
                   </div>
                   <div class="pipe-node" style="cursor:default;">
@@ -351,7 +325,7 @@
                   </div>
                   <div class="pipe-node" style="cursor:default;">
                     <span class="pipe-step">03 · АВТОНОМНОСТЬ</span>
-                    <span class="pipe-title">Работа после сброса лимитов</span>
+                    <span class="pipe-title">Продолжение после лимитов</span>
                     <span class="pipe-sub">Телефон можно заблокировать — агент продолжает очередь по плану сам.</span>
                   </div>
                   <div class="pipe-node" style="cursor:default;">
@@ -374,17 +348,17 @@
                 <span class="ui-bar-tag">2 шага вместо 1</span>
               </div>
               <div class="ui-content" style="display:flex;flex-direction:column;gap:10px;">
-                <div style="align-self:flex-end;max-width:92%;padding:11px 13px;border-radius:14px 14px 4px 14px;background:#262932;font-size:13px;">
-                  <div style="font-family:var(--font-mono);font-size:10.5px;color:#FF8E87;margin-bottom:4px;">ЗАПРОС 1 · ВЫТАСКИВАЕМ БОЛИ</div>
+                <div style="align-self:flex-end;max-width:92%;padding:11px 13px;border-radius:14px 14px 4px 14px;background:#1B1E28;border:1px solid var(--border);font-size:13px;">
+                  <div style="font-family:var(--font-mono);font-size:10.5px;color:#FF8E7E;margin-bottom:4px;">ЗАПРОС 1 · ВЫТАСКИВАЕМ БОЛИ</div>
                   Проанализируй мою тему, найди 10 проблем широкой аудитории и для каждой придумай провокационный вопрос, чтобы досмотрели до конца.
                 </div>
-                <div style="align-self:flex-start;max-width:92%;padding:11px 13px;border-radius:14px 14px 14px 4px;background:rgba(39,194,114,0.12);border:1px solid rgba(39,194,114,0.35);font-size:13px;">
+                <div style="align-self:flex-start;max-width:92%;padding:11px 13px;border-radius:14px 14px 14px 4px;background:rgba(34,197,94,0.1);border:1px solid var(--green-border);font-size:13px;">
                   <div style="font-family:var(--font-mono);font-size:10.5px;color:#8AF0B8;margin-bottom:4px;">ОТВЕТ · 10 СИЛЬНЫХ ТЕМ</div>
                   1. Почему твои ролики встают на 200 просмотрах, даже если картинка идеальная?<br>
                   2. Какие 2 настройки перед публикацией режут охваты в 5 раз?...
                 </div>
-                <div style="align-self:flex-end;max-width:92%;padding:11px 13px;border-radius:14px 14px 4px 14px;background:#262932;font-size:13px;">
-                  <div style="font-family:var(--font-mono);font-size:10.5px;color:#FF8E87;margin-bottom:4px;">ЗАПРОС 2 · СЦЕНАРИЙ НА 30 СЕК</div>
+                <div style="align-self:flex-end;max-width:92%;padding:11px 13px;border-radius:14px 14px 4px 14px;background:#1B1E28;border:1px solid var(--border);font-size:13px;">
+                  <div style="font-family:var(--font-mono);font-size:10.5px;color:#FF8E7E;margin-bottom:4px;">ЗАПРОС 2 · СЦЕНАРИЙ НА 30 СЕК</div>
                   Выбери самый сильный вопрос №2 и напиши сценарий на 30 секунд: цепляющая 1-я фраза, без терминов, в конце открытый вопрос для комментариев.
                 </div>
               </div>
@@ -407,11 +381,11 @@
               </div>
               <div class="ui-content">
                 <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
-                  <span class="ui-bar-tag" style="background:rgba(214,51,41,0.22);color:#FFB0AB;">Влияет на: Reels</span>
-                  <span class="ui-bar-tag" style="background:rgba(214,51,41,0.22);color:#FFB0AB;">Лента</span>
-                  <span class="ui-bar-tag" style="background:rgba(214,51,41,0.22);color:#FFB0AB;">Интересное</span>
+                  <span class="ui-bar-tag" style="background:var(--accent-soft);color:#FFA79B;">Влияет на: Reels</span>
+                  <span class="ui-bar-tag" style="background:var(--accent-soft);color:#FFA79B;">Лента</span>
+                  <span class="ui-bar-tag" style="background:var(--accent-soft);color:#FFA79B;">Интересное</span>
                 </div>
-                <div style="font-size:12.5px;font-weight:700;color:#9CA3B0;">Нажми, чтобы вычеркнуть мусорные интересы:</div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">Нажми, чтобы вычеркнуть мусорные интересы:</div>
                 <div class="chip-cloud" style="margin-bottom:14px;">
                   ${junkKeys
                     .map(
@@ -423,13 +397,13 @@
                     )
                     .join("")}
                 </div>
-                <div style="font-size:12.5px;font-weight:700;color:#9CA3B0;">Отметь целевые темы твоего аккаунта:</div>
+                <div style="font-size:12.5px;font-weight:700;color:var(--text-secondary);">Отметь целевые темы твоего аккаунта:</div>
                 <div class="chip-cloud">
                   ${targetKeys
                     .map(
                       (k) => `
                     <button type="button" class="algo-chip algo-chip-target ${algoTargetState[k] ? "is-selected" : ""}" data-algo-target="${esc(k)}">
-                      <span>${algoTargetState[k] ? "+" : "+"}</span>
+                      <span>+</span>
                       <span>${esc(k)}</span>
                     </button>`
                     )
@@ -451,8 +425,8 @@
                   <span class="ui-bar-tag">Альт-текст</span>
                 </div>
                 <div class="ui-content">
-                  <div style="font-size:12px;color:#9CA3B0;margin-bottom:6px;">Расширенные настройки -> Написать альтернативный текст</div>
-                  <div style="padding:11px;border-radius:10px;background:#1B1D23;border:1px solid rgba(39,194,114,0.45);font-size:13px;line-height:1.5;color:#F2EFE7;">
+                  <div style="font-size:12px;color:var(--text-secondary);margin-bottom:7px;">Расширенные настройки → Написать альтернативный текст</div>
+                  <div style="padding:11px;border-radius:10px;background:var(--surface);border:1px solid var(--green-border);font-size:13px;line-height:1.5;color:#F2EFE7;">
                     Пошаговый разбор настроек охвата Instagram Reels: как выключить сжатие видео, включить индексацию в поиске Google и попасть в рекомендации новой аудитории.
                   </div>
                   <div style="margin-top:8px;font-family:var(--font-mono);font-size:11px;color:#8AF0B8;">162 / 180 символов · естественная речь + ключи</div>
@@ -467,7 +441,7 @@
                 <div class="ui-content">
                   <div class="reels-canvas-mock">
                     <div class="reels-safe-guide"><span class="reels-safe-label">Желтая направляющая</span></div>
-                    <div style="font-size:12px;font-weight:800;color:#FFFFFF;text-align:center;margin-top:46px;">Основной кадр Reels<br><span style="font-weight:500;color:#9CA3B0;">Чистая картинка для зрителя</span></div>
+                    <div style="font-size:12px;font-weight:800;color:#FFFFFF;text-align:center;margin-top:46px;">Основной кадр Reels<br><span style="font-weight:500;color:var(--text-secondary);">Чистая картинка для зрителя</span></div>
                     <div class="reels-hidden-keys">настройки инстаграм охваты reels алгоритмы продвижение рилс рекомендации нейросети контент</div>
                   </div>
                 </div>
@@ -482,13 +456,13 @@
             <div class="diff-grid">
               <div class="diff-box diff-bad">
                 <span class="diff-tag">ДО · ТЕКСТ РОБОТА</span>
-                <p style="margin:0;font-size:13.8px;line-height:1.55;color:var(--ink-muted);">
+                <p style="margin:0;font-size:13.6px;line-height:1.55;color:var(--text-secondary);">
                   «Всем привет! В современном мире контент-маркетинга крайне важно — особенно в 2026 году — уделять пристальное внимание ключевым аспектам удержания аудитории. Давайте разберем, как эффективно улучшить ваши ролики...»
                 </p>
               </div>
               <div class="diff-box diff-good">
                 <span class="diff-tag">ПОСЛЕ · ЖИВАЯ РЕЧЬ</span>
-                <p style="margin:0;font-size:13.8px;line-height:1.55;color:var(--ink);">
+                <p style="margin:0;font-size:13.6px;line-height:1.55;color:#FFFFFF;">
                   «Твой ролик встал на 200 просмотрах? Причина одна — зритель не понимает суть за первые две секунды. Убери приветствие, дай цифру в лоб и сократи фразы до десяти слов.»
                 </p>
               </div>
@@ -606,7 +580,7 @@
             <div class="diff-grid">
               <div class="diff-box diff-bad">
                 <span class="diff-tag">ВЫСОКИЙ РИСК БАНА</span>
-                <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink-muted);">
+                <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.62;color:var(--text-secondary);">
                   <li>Реквизиты ООО, ИП, ИНН, ОГРН внутри файлов</li>
                   <li>Ссылки .ru, почты mail.ru / yandex.ru, телефоны +7</li>
                   <li>Бесплатные прокси со скачками 3–4 стран в сутки</li>
@@ -615,7 +589,7 @@
               </div>
               <div class="diff-box diff-good">
                 <span class="diff-tag">БЕЗОПАСНАЯ РАБОТА</span>
-                <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;color:var(--ink);">
+                <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.62;color:#FFFFFF;">
                   <li>Обезличенные шаблоны ([КОМПАНИЯ], [ТЕЛЕФОН])</li>
                   <li>Один постоянный чистый IP без прыжков стран</li>
                   <li>Ежедневная сборка в мобильном ChatGPT Dot</li>
@@ -632,13 +606,13 @@
             <div class="diff-grid" style="margin-bottom:14px;">
               <div class="diff-box diff-bad">
                 <span class="diff-tag">ЛИШНИЕ ПОДПИСКИ · ~15 000 РУБ/МЕС</span>
-                <p style="margin:0;font-size:13.5px;color:var(--ink-muted);text-decoration:line-through;">
+                <p style="margin:0;font-size:13.5px;color:var(--text-secondary);text-decoration:line-through;">
                   Отдельно за сценарии + отдельно за генератор фото + видео-подписка + платная озвучка + платный редактор субтитров.
                 </p>
               </div>
               <div class="diff-box diff-good">
                 <span class="diff-tag">РАБОЧИЙ МИНИМУМ · 2026</span>
-                <p style="margin:0;font-size:13.5px;color:var(--ink);">
+                <p style="margin:0;font-size:13.5px;color:#FFFFFF;">
                   <strong>1. ChatGPT</strong> (темы, сценарии, визуал, агент Dot)<br>
                   <strong>2. Edits</strong> (бесплатно: монтаж, субтитры, чистый экспорт)<br>
                   <strong>3. Дневные лимиты</strong> для редких тестов.
@@ -685,7 +659,7 @@
         const days = [
           { day: "ДЕНЬ 1", title: "Оформление без спешки", desc: "Понятное имя с ключом ниши, чистая аватарка, 3-строчная шапка и 5 настроек из гайда #01." },
           { day: "ДЕНЬ 1–2", title: "Обучение ленты (15–20 мин/день)", desc: "Смотри до конца, лайкай и сохраняй ролики строго в своей нише. Никаких случайных мемов." },
-          { day: "ДЕНЬ 2", title: "Проверка статуса аккаунта", desc: "Настройки -> Статус аккаунта -> Рекомендации. Убедись, что горят все зеленые галочки." },
+          { day: "ДЕНЬ 2", title: "Проверка статуса аккаунта", desc: "Настройки → Статус аккаунта → Рекомендации. Убедись, что горят все зеленые галочки." },
           { day: "ДЕНЬ 3", title: "Отказ от массовых действий", desc: "Не подписывайся на 100 человек подряд и не спамь комментариями — на новом профиле это сразу режет траст." },
           { day: "ДЕНЬ 4", title: "Публикация 1-го ролика-крючка", desc: "Выложи прикладной ролик с сильной пользой (не «привет, я завел блог») + альт-текст и 10 ключей из #09." },
           { day: "ДЕНЬ 4 (1-Й ЧАС)", title: "Правило первого часа", desc: "Закрепи провокационный комментарий под СТАРТ и отвечай живыми фразами на каждый комментарий." },
@@ -698,26 +672,26 @@
             <h3 class="guide-section-title">Статус аккаунта + Интерактивный чек-лист (1–7 день)</h3>
             <div class="ui-frame" style="margin-bottom:14px;">
               <div class="ui-bar">
-                <span>Настройки -> Статус аккаунта</span>
-                <span class="ui-bar-tag" style="background:rgba(39,194,114,0.22);color:#8AF0B8;">Все зеленое</span>
+                <span>Настройки → Статус аккаунта</span>
+                <span class="ui-bar-tag" style="background:var(--green-soft);color:#8AF0B8;">Все зеленое</span>
               </div>
               <div class="ui-content" style="display:grid;gap:8px;">
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#1B1D23;font-size:13px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:13px;">
                   <span>Что нельзя рекомендовать</span>
-                  <span style="color:#27C272;font-weight:700;">Нет ограничений</span>
+                  <span style="color:var(--green);font-weight:700;">Нет ограничений</span>
                 </div>
-                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:#1B1D23;font-size:13px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:10px;background:var(--surface);font-size:13px;">
                   <span>Функции, которые вы не можете использовать</span>
-                  <span style="color:#27C272;font-weight:700;">Все доступно</span>
+                  <span style="color:var(--green);font-weight:700;">Все доступно</span>
                 </div>
               </div>
             </div>
 
-            <div class="ig-progress-row" style="color:var(--ink);">
-              <span>Выполнено шагов прогрева: <strong id="warmupCountText">${doneCount} из ${days.length}</strong></span>
+            <div class="ig-progress-row">
+              <span>Выполнено шагов прогрева: <strong style="color:#FFFFFF;" id="warmupCountText">${doneCount} из ${days.length}</strong></span>
               <span style="font-family:var(--font-mono);color:var(--green);" id="warmupPctText">${pct}%</span>
             </div>
-            <div class="ig-progress-track" style="background:var(--bg-paper-deep);">
+            <div class="ig-progress-track">
               <div class="ig-progress-fill" id="warmupBar" style="width:${pct}%"></div>
             </div>
 
@@ -778,9 +752,9 @@
           {
             name: "Эксперты и IT",
             ideas: [
-              { hook: "Как алгоритм Instagram решает за 3 секунды, давать ли твоему Reels миллион", detail: "3D-схема тестовых кругов показов: 200 зрителей -> проверка удержания и пересылок -> выход на 50 000+." },
+              { hook: "Как алгоритм Instagram решает за 3 секунды, давать ли твоему Reels миллион", detail: "3D-схема тестовых кругов показов: 200 зрителей → проверка удержания и пересылок → выход на 50 000+." },
               { hook: "Что происходит внутри нейросети, когда ты пишешь слабый промпт", detail: "Схема ветвления вероятностей: общий запрос дает серый шаблон, 4 ограничения выводят точный ответ." },
-              { hook: "Как работает автоматическая воронка Reels -> Telegram без участия человека", detail: "Наглядный маршрут одного комментария «СТАРТ» до заявки в личке за 15 секунд." }
+              { hook: "Как работает автоматическая воронка Reels → Telegram без участия человека", detail: "Наглядный маршрут одного комментария «СТАРТ» до заявки в личке за 15 секунд." }
             ]
           }
         ];
@@ -801,7 +775,7 @@
                 .map(
                   (idea, i) => `
                 <div class="idea-card">
-                  <p class="idea-hook"><span style="font-family:var(--font-mono);color:var(--red);margin-right:6px;">0${i + 1}</span>${esc(idea.hook)}</p>
+                  <p class="idea-hook"><span style="font-family:var(--font-mono);color:var(--accent);margin-right:6px;">0${i + 1}</span>${esc(idea.hook)}</p>
                   <p class="idea-meta">${esc(idea.detail)}</p>
                 </div>`
                 )
@@ -814,7 +788,7 @@
         return `
           <div class="guide-section">
             <h3 class="guide-section-title">Макет профиля: 4 элемента простой воронки</h3>
-            <div class="ui-frame ui-frame-light">
+            <div class="ui-frame">
               <div class="ui-bar">
                 <span>Профиль Instagram · Разбор шапки</span>
                 <span class="ui-bar-tag">Конверсия в ТГ</span>
@@ -825,8 +799,8 @@
                     <img src="assets/character.png" alt="Аватар автора">
                   </div>
                   <div>
-                    <div style="font-weight:800;font-size:15px;">alexeev.reels</div>
-                    <div style="font-size:12.5px;color:var(--ink-muted);">2D/3D Reels и ИИ с телефона</div>
+                    <div style="font-weight:800;font-size:15px;color:#FFFFFF;">alexeev.reels</div>
+                    <div style="font-size:12.5px;color:var(--text-secondary);">2D/3D Reels и ИИ с телефона</div>
                   </div>
                 </div>
                 <div class="ig-bio-lines">
@@ -871,7 +845,7 @@
           },
           {
             step: "БЛОК 04 · ТРАФИК И ЗАЯВКИ",
-            title: "Reels -> СТАРТ -> Telegram",
+            title: "Reels → СТАРТ → Telegram",
             sub: "Единое слово и база гайдов",
             detail: "Зритель пишет СТАРТ в комментариях, алгоритмы получают буст вовлеченности, а человек мгновенно получает доступ к базе гайдов и переходит в твой Telegram."
           }
@@ -899,7 +873,7 @@
                     .join("")}
                 </div>
                 <div class="pipe-detail-box" id="sysNodeDetail">
-                  <strong style="color:#FF8E87;">${esc(cur.title)}:</strong> ${esc(cur.detail)}
+                  <strong style="color:#FF8E7E;">${esc(cur.title)}:</strong> ${esc(cur.detail)}
                 </div>
               </div>
             </div>
@@ -912,7 +886,7 @@
   }
 
   /* ========================================================================
-     Modal Rendering & Lifecycle
+     Modal Rendering & Navigation
      ======================================================================== */
   function renderGuideContent(guide) {
     const stepsHtml =
@@ -942,7 +916,7 @@
       guide.prompts && guide.prompts.length
         ? `
         <div class="guide-section">
-          <h3 class="guide-section-title">Готовые промпты и шаблоны (копирование в 1 клик)</h3>
+          <h3 class="guide-section-title">Готовые промпты и шаблоны (в 1 клик)</h3>
           ${guide.prompts
             .map(
               (p, idx) => `
@@ -968,10 +942,10 @@
     const modalCtaHtml = `
       <div class="modal-cta-box">
         <div>
-          <p class="modal-cta-title">Новые гайды и рабочие связки выходят в Telegram</p>
+          <p class="modal-cta-title">Новые гайды и связки выходят в Telegram</p>
           <p class="modal-cta-sub">Забирай свежие разборы или напиши, если нужны 2D/3D Reels под ключ.</p>
         </div>
-        <a href="${esc(CONFIG.telegramChannelUrl || "#")}" class="btn btn-red" style="flex-shrink:0;" target="_blank" rel="noopener noreferrer">
+        <a href="${esc(CONFIG.telegramChannelUrl || "#")}" class="btn btn-accent" style="flex-shrink:0;" target="_blank" rel="noopener noreferrer">
           <span>Перейти в Telegram</span>
         </a>
       </div>`;
@@ -1004,7 +978,6 @@
     renderGuideContent(guide);
     modalBody.scrollTop = 0;
 
-    // Prev / Next navigation
     const prevGuide = GUIDES[(idx - 1 + GUIDES.length) % GUIDES.length];
     const nextGuide = GUIDES[(idx + 1) % GUIDES.length];
     prevGuideBtn.dataset.targetId = prevGuide.id;
@@ -1045,7 +1018,7 @@
   }
 
   /* ========================================================================
-     Event Delegation for Cards, Controls, and Modal Interactive Widgets
+     Events
      ======================================================================== */
   document.addEventListener("click", (e) => {
     const openTrigger = e.target.closest("[data-open-guide]");
@@ -1054,7 +1027,6 @@
       return;
     }
 
-    // Copy prompt button inside modal
     const copyPromptBtn = e.target.closest("[data-copy-prompt]");
     if (copyPromptBtn && activeGuideId) {
       const guide = GUIDES.find((g) => g.id === activeGuideId);
@@ -1065,7 +1037,6 @@
       return;
     }
 
-    // Guide #01 interactive Instagram toggles
     const igToggle = e.target.closest("[data-ig-toggle]");
     if (igToggle && activeGuideId === "01") {
       const i = Number(igToggle.dataset.igToggle);
@@ -1077,7 +1048,6 @@
       return;
     }
 
-    // Guide #08 interactive algorithm topic chips
     const junkBtn = e.target.closest("[data-algo-junk]");
     if (junkBtn && activeGuideId === "08") {
       const key = junkBtn.dataset.algoJunk;
@@ -1100,7 +1070,6 @@
       return;
     }
 
-    // Guide #20 interactive traffic light
     const trafficBtn = e.target.closest("[data-traffic-q]");
     if (trafficBtn && activeGuideId === "20") {
       const qIdx = Number(trafficBtn.dataset.trafficQ);
@@ -1112,7 +1081,6 @@
       return;
     }
 
-    // Guide #24 interactive warmup checklist
     const warmupBtn = e.target.closest("[data-warmup-idx]");
     if (warmupBtn && activeGuideId === "24") {
       const idx = Number(warmupBtn.dataset.warmupIdx);
@@ -1125,7 +1093,6 @@
       return;
     }
 
-    // Guide #26 interactive niche tabs
     const nicheBtn = e.target.closest("[data-niche-idx]");
     if (nicheBtn && activeGuideId === "26") {
       activeNicheIndex = Number(nicheBtn.dataset.nicheIdx);
@@ -1136,7 +1103,6 @@
       return;
     }
 
-    // Guide #28 interactive system map
     const sysBtn = e.target.closest("[data-sys-node]");
     if (sysBtn && activeGuideId === "28") {
       activeSystemNode = Number(sysBtn.dataset.sysNode);
@@ -1148,11 +1114,16 @@
     }
   });
 
-  // Keyboard support for custom interactive switches/checkboxes & Escape
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && activeGuideId) {
-      closeGuide();
-      return;
+    if (e.key === "Escape") {
+      if (activeGuideId) {
+        closeGuide();
+        return;
+      }
+      if (!searchDrawer.hidden) {
+        setSearchOpen(false);
+        return;
+      }
     }
     if ((e.key === "Enter" || e.key === " ") && activeGuideId) {
       const active = document.activeElement;
@@ -1163,84 +1134,54 @@
     }
   });
 
-  // Category tab filtering
-  if (categoryTabs) {
-    categoryTabs.addEventListener("click", (e) => {
-      const tab = e.target.closest(".cat-tab");
-      if (!tab) return;
-      activeCategory = tab.dataset.cat;
-      categoryTabs.querySelectorAll(".cat-tab").forEach((t) => {
-        const isOn = t === tab;
-        t.classList.toggle("is-active", isOn);
-        t.setAttribute("aria-selected", String(isOn));
-      });
-      renderGrid();
-    });
-  }
+  // Search Drawer Controls
+  toggleSearchBtn.addEventListener("click", () => {
+    setSearchOpen(searchDrawer.hidden);
+  });
 
-  // Live search
-  if (searchInput) {
-    searchInput.addEventListener("input", () => {
-      searchQuery = searchInput.value;
-      searchClearBtn.hidden = searchQuery.length === 0;
-      renderGrid();
-    });
-  }
+  closeSearchBtn.addEventListener("click", () => {
+    searchQuery = "";
+    searchInput.value = "";
+    searchClearBtn.hidden = true;
+    renderCatalog();
+    setSearchOpen(false);
+  });
 
-  if (searchClearBtn) {
-    searchClearBtn.addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      searchClearBtn.hidden = true;
-      renderGrid();
-      searchInput.focus();
-    });
-  }
+  searchInput.addEventListener("input", () => {
+    searchQuery = searchInput.value;
+    searchClearBtn.hidden = searchQuery.length === 0;
+    renderCatalog();
+  });
 
-  if (resetFilterBtn) {
-    resetFilterBtn.addEventListener("click", () => {
-      activeCategory = "all";
-      searchQuery = "";
-      searchInput.value = "";
-      searchClearBtn.hidden = true;
-      categoryTabs.querySelectorAll(".cat-tab").forEach((t) => {
-        const isOn = t.dataset.cat === "all";
-        t.classList.toggle("is-active", isOn);
-        t.setAttribute("aria-selected", String(isOn));
-      });
-      renderGrid();
-    });
-  }
+  searchClearBtn.addEventListener("click", () => {
+    searchQuery = "";
+    searchInput.value = "";
+    searchClearBtn.hidden = true;
+    renderCatalog();
+    searchInput.focus();
+  });
 
-  if (jumpToSearchBtn) {
-    jumpToSearchBtn.addEventListener("click", () => {
-      document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => searchInput && searchInput.focus(), 350);
-    });
-  }
+  resetFilterBtn.addEventListener("click", () => {
+    searchQuery = "";
+    searchInput.value = "";
+    searchClearBtn.hidden = true;
+    renderCatalog();
+    setSearchOpen(false);
+  });
 
-  // Modal controls
-  if (closeModalBtn) closeModalBtn.addEventListener("click", () => closeGuide());
-  if (guideModal) {
-    guideModal.addEventListener("click", (e) => {
-      if (e.target === guideModal) closeGuide();
-    });
-  }
-  if (prevGuideBtn) {
-    prevGuideBtn.addEventListener("click", () => openGuide(prevGuideBtn.dataset.targetId));
-  }
-  if (nextGuideBtn) {
-    nextGuideBtn.addEventListener("click", () => openGuide(nextGuideBtn.dataset.targetId));
-  }
-  if (copyGuideLinkBtn) {
-    copyGuideLinkBtn.addEventListener("click", () => {
-      if (!activeGuideId) return;
-      const url = `${location.origin}${location.pathname}#${activeGuideId}`;
-      copyText(url, null, `Ссылка на гайд #${activeGuideId} скопирована`);
-    });
-  }
+  // Modal Controls
+  closeModalBtn.addEventListener("click", () => closeGuide());
+  guideModal.addEventListener("click", (e) => {
+    if (e.target === guideModal) closeGuide();
+  });
+  prevGuideBtn.addEventListener("click", () => openGuide(prevGuideBtn.dataset.targetId));
+  nextGuideBtn.addEventListener("click", () => openGuide(nextGuideBtn.dataset.targetId));
+  copyGuideLinkBtn.addEventListener("click", () => {
+    if (!activeGuideId) return;
+    const url = `${location.origin}${location.pathname}#${activeGuideId}`;
+    copyText(url, null, `Ссылка на гайд #${activeGuideId} скопирована`);
+  });
 
-  // Deep-linking via URL hash (#01 .. #28)
   function checkHashOpen() {
     const raw = location.hash.replace(/^#/, "").trim();
     if (!raw || raw === "top" || raw === "catalog") return;
@@ -1261,7 +1202,6 @@
 
   // Boot
   initConfigLinks();
-  renderQuickNumbers();
-  renderGrid();
+  renderCatalog();
   checkHashOpen();
 })();
